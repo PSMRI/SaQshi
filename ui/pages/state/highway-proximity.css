@@ -1,0 +1,43 @@
+.sq-highway-toolbar { display:flex; flex-wrap:wrap; gap:12px; align-items:end; padding:12px 16px; margin-bottom:12px; }
+.sq-highway-toolbar > div { min-width:280px; flex:0 1 390px; }
+.sq-highway-toolbar label { display:block; margin-bottom:6px; font-weight:700; }
+.sq-layout-main>.sq-page-header>div:first-child:has(.sq-highway-page-title-row) { flex:1 1 auto; width:100%; }
+.sq-highway-page-title-row { align-items:center; display:grid; gap:16px; grid-template-columns:minmax(220px,1fr) auto; min-width:0; width:100%; }
+.sq-highway-page-title-row>#sq-page-title { margin:0; min-width:0; }
+.sq-highway-header-toolbar { background:transparent!important; border:0!important; box-shadow:none!important; flex-wrap:nowrap; gap:7px; justify-self:end; margin:0!important; padding:0!important; }
+.sq-highway-header-toolbar>div { flex:0 0 auto; min-width:235px; }
+.sq-highway-header-toolbar label { font-size:11px; margin-bottom:2px; }
+.sq-highway-header-toolbar .sq-form-control { font-size:12px; height:32px; min-height:32px; padding:5px 8px; width:280px; }
+.sq-highway-header-toolbar .sq-btn { min-height:32px; padding:5px 9px; white-space:nowrap; }
+.sq-highway-summary[hidden] { display:none!important; }
+.sq-highway-summary { margin:0 0 16px; padding:13px 16px; border-radius:10px; background:#eff6ff; color:#1e3a5f; }
+.sq-highway-legend { align-items:center; display:flex; flex-wrap:wrap; gap:4px 12px; margin:0 0 6px; color:#475569; font-size:11px; line-height:1; }
+.sq-highway-legend span { display:inline-flex; align-items:center; }
+.sq-highway-grid { display:grid; grid-template-columns:minmax(0, 1fr) 280px; gap:16px; }
+.sq-highway-map { height:600px; border-radius:8px; overflow:hidden; background:#e2e8f0; }
+.sq-highway-facility-icon { background:transparent; border:0; }
+.sq-highway-facility-icon span { background:var(--facility-colour); border:2px solid #fff; border-radius:50%; box-shadow:0 1px 3px rgba(15,23,42,.42); display:block; height:14px; width:14px; }
+.sq-highway-map-cluster { background:rgba(37,99,235,.22); border-radius:50%; }
+.sq-highway-map-cluster div { align-items:center; background:#2563eb; border:3px solid #dbeafe; border-radius:50%; box-shadow:0 1px 4px rgba(15,23,42,.3); color:#fff; display:flex; font-size:15px; font-weight:800; height:42px; justify-content:center; width:42px; }
+.sq-highway-map-card:fullscreen { background:#fff; padding:12px; }
+.sq-highway-map-card:fullscreen .sq-highway-map { height:calc(100vh - 24px); border-radius:0; }
+.sq-highway-info-card h3 { margin-top:0; }
+.sq-highway-key { display:inline-block; width:10px; height:10px; margin-right:5px; border-radius:50%; vertical-align:-1px; }
+.sq-highway-key--one { background:#16a34a; }.sq-highway-key--two { background:#f59e0b; }.sq-highway-key--three { background:#dc2626; }
+.sq-highway-key--far { background:#64748b; }
+.sq-highway-details { margin-top:18px; padding-top:14px; border-top:1px solid #e2e8f0; line-height:1.65; }
+.sq-highway-details strong { display:block; font-size:1.05rem; }
+.sq-route-option { display:flex; align-items:flex-start; gap:6px; margin-top:5px; }
+.sq-route-option i { border:1px solid rgba(15, 23, 42, .25); border-radius:50%; display:inline-block; flex:0 0 11px; height:11px; margin-top:7px; width:11px; }
+.sq-highway-details .sq-highway-band { display:inline-block; margin-top:8px; padding:3px 9px; border-radius:999px; background:#dcfce7; color:#166534; font-weight:700; }
+.sq-highway-details .sq-highway-band.is-far { background:#fee2e2; color:#991b1b; }
+.sq-route-distance-label { align-items:center; background:rgba(255, 255, 255, .97); border:2px solid #2563eb; border-radius:999px; box-shadow:0 1px 4px rgba(15, 23, 42, .45); box-sizing:border-box; color:#0f172a; display:flex; font-weight:700; height:34px !important; justify-content:center; min-width:260px; padding:5px 10px; text-align:center; white-space:nowrap; width:260px !important; }
+.sq-route-distance-label:before { display:none; }
+.sq-highway-popup-actions { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.sq-highway-popup-actions .sq-btn { text-decoration:none; }
+/* The bundled Leaflet build omits layers.png/layers-2x.png.  Render a local
+   text icon instead of requesting those missing upstream bitmap assets. */
+.sq-highway-map .leaflet-control-layers-toggle { background-image:none !important; position:relative; }
+.sq-highway-map .leaflet-control-layers-toggle::before { content:"≋"; color:#1e293b; font-size:25px; font-weight:700; left:10px; line-height:34px; position:absolute; top:0; }
+@media (max-width: 1120px) { .sq-highway-page-title-row { grid-template-columns:1fr; gap:5px; }.sq-highway-header-toolbar { justify-self:stretch; flex-wrap:wrap; }.sq-highway-header-toolbar .sq-form-control { width:250px; } }
+@media (max-width: 800px) { .sq-highway-toolbar { align-items:stretch; flex-direction:column; }.sq-highway-toolbar > div { min-width:0; }.sq-highway-header-toolbar>div,.sq-highway-header-toolbar .sq-form-control { width:100%; }.sq-highway-grid { grid-template-columns:1fr; }.sq-highway-map { height:460px; } }

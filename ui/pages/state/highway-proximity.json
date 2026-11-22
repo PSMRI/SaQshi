@@ -1,0 +1,30 @@
+{
+  "id": "state-highway-proximity",
+  "name": "Highway Proximity",
+  "title": "Highway Proximity",
+  "layout": "dashboard",
+  "pageHeader": {
+    "title": "Highway Proximity",
+    "subtitle": "View a facility's distance and access route to its nearest National or State Highway."
+  },
+  "authentication": { "required": true },
+  "assets": {
+    "css": [
+      "/ui/assets/lib/leaflet/leaflet.css?v=1.9.4",
+      "/ui/assets/lib/leaflet-markercluster/MarkerCluster.css?v=1.5.3",
+      "/ui/assets/lib/leaflet-markercluster/MarkerCluster.Default.css?v=1.5.3",
+      "/ui/pages/state/highway-proximity.css?v=20261120-3"
+    ],
+    "js": [
+      "/ui/assets/lib/leaflet/leaflet.js?v=1.9.4",
+      "/ui/assets/lib/leaflet-markercluster/leaflet.markercluster.js?v=1.5.3",
+      "/ui/pages/state/highway-proximity.js?v=20261120-9"
+    ]
+  },
+  "breadcrumb": [
+    { "label": "Dashboard", "url": "/ui/dashboard.html" },
+    { "label": "State Monitoring" },
+    { "label": "Highway Proximity" }
+  ],
+  "moduleName": "stateHighwayProximity"
+}

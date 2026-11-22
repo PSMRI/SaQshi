@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Map of Bihar and GIS data — download OSM vector layers</title>
+<meta name="description" data-vmid="description" content="Vector data of Bihar, maps and ready-to-go GIS projects in ESRI Shape, GeoPackage, Geodatabase, GeoJSON, PBF, CSV, TAB">
+<link rel="canonical" href="https://geo2day.com/asia/india/bihar.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GEO2day">
+<meta property="og:url" content="https://geo2day.com/asia/india/bihar.html">
+<meta property="og:title" content="Map of Bihar and GIS data — download OSM vector layers">
+<meta property="og:description" content="Vector data of Bihar, maps and ready-to-go GIS projects in ESRI Shape, GeoPackage, Geodatabase, GeoJSON, PBF, CSV, TAB">
+<meta property="og:image" content="https://geo2day.com/img/osm1.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Map of Bihar and GIS data — download OSM vector layers">
+<meta name="twitter:description" content="Vector data of Bihar, maps and ready-to-go GIS projects in ESRI Shape, GeoPackage, Geodatabase, GeoJSON, PBF, CSV, TAB">
+<meta name="twitter:image" content="https://geo2day.com/img/osm1.webp">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://geo2day.com/"},{"@type":"ListItem","position":2,"name":"Asia","item":"https://geo2day.com/asia.html"},{"@type":"ListItem","position":3,"name":"India","item":"https://geo2day.com/asia/india.html"},{"@type":"ListItem","position":4,"name":"Bihar","item":"https://geo2day.com/asia/india/bihar.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Bihar OpenStreetMap extract","description":"Extracts data of Bihar from the OpenstreetMaps project for free","url":"https://geo2day.com/asia/india/bihar.html","license":"https://opendatacommons.org/licenses/odbl/1-0/","isAccessibleForFree":true,"creator":{"@type":"Organization","name":"OpenStreetMap contributors","url":"https://www.openstreetmap.org/copyright"},"distribution":[{"@type":"DataDownload","encodingFormat":"application/x-protobuf","contentUrl":"https://geo2day.com/asia/india/bihar.pbf","contentSize":"88539264","dateModified":"2026-11-18T00:00:00Z"},{"@type":"DataDownload","encodingFormat":"text/plain","contentUrl":"https://geo2day.com/asia/india/bihar.poly","contentSize":"9143","dateModified":"2026-11-18T00:00:00Z"},{"@type":"DataDownload","encodingFormat":"application/geo+json","contentUrl":"https://geo2day.com/asia/india/bihar.geojson","contentSize":"12687","dateModified":"2026-11-18T00:00:00Z"}],"dateModified":"2026-11-18T00:00:00Z"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Prepared GIS dataset of Bihar","description":"Ready-to-use QGIS 3 project with styled Shape/GeoPackage layers of Bihar","offers":{"@type":"Offer","price":"14","priceCurrency":"EUR","url":"https://geo2day.com/asia/india/bihar.html","availability":"https://schema.org/InStock"}}</script>
+
+<!-- Favicon -->
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+
+<!-- Apple Touch Icons -->
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<!-- Android -->
+<link rel="manifest" href="/site.webmanifest">
+
+
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/1000hz-bootstrap-validator/0.11.9/validator.min.js"></script>
+<meta name="google-site-verification" content="H0Js8yibsAXfiCAuZpmxyZI6LbwnZu2xg_uBL3BTSSw" />
+
+   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.4.0/dist/leaflet.css"   integrity="sha512-puBpdR0798OZvTTbP4A8Ix/l+A4dHDD0DGqYW6RQ+9jxkRFclaxxQb/SJAWZfWAkuyeQUytO7+7N4QKrDh+drA=="   crossorigin=""/>
+  <script src="https://unpkg.com/leaflet@1.4.0/dist/leaflet.js" integrity="sha512-QVftwZFqvtRNi0ZyCtsznlKSWOStnDORoefr1enyq5mVL4tmKB3S/EnC3rRJcxCPavG10IcrVGSmPh6Qw5lwrg=="   crossorigin=""></script>
+   <script src="/js/leaflet.ajax.min.js"></script> 
+  <style>
+  .fakeimg { height: 200px; background: #aaa;}
+   #mapid { width:100%; height:720px; padding:20px; }
+  </style>
+  <meta name="google-site-verification" content="aeJUzNr1KZTCsTrLAI0kY1G3At20KMa8PFR0zZMnH7U" />
+</head>
+<body>
+
+<div class="p-5 bg-primary text-white text-center">
+  <h1>Bihar</h1>
+  <p>Extracts data of Bihar from the OpenstreetMaps project for free</p> 
+
+</div>
+
+<nav class="navbar navbar-expand-sm bg-dark navbar-dark">
+  <div class="container-fluid">
+<ul class='navbar-nav'><li class='nav-item'><a  class='nav-link' href='/'>Home</a></li> <li class='nav-item'> <li><a  class='nav-link' href='/asia.html'>Asia</a></li><li class='nav-item'> <li><a  class='nav-link' href='/asia/india.html'>India</a></li><li class="nav-item"><a class="nav-link disabled" href="#">Bihar</a></li></ul>  </div>
+</nav>
+
+<div class="container mt-5">
+<div class="row"><div class="col-sm-12">
+<p>OpenStreetMap vector data for Bihar provides essential geographic resources for professional mapping projects, navigation systems, and spatial analysis. This region, situated on the fertile Gangetic Plains of northern India, features a dense network of rivers including the Ganges and its tributaries, which significantly influence the area&#039;s hydrology and settlement patterns. GIS professionals and developers can utilize this freely available .pbf extract, updated daily, for direct import into tools like osm2pgsql or QGIS. For streamlined workflows, the site offers a paid QGIS 3 project containing pre-styled layers in Shapefile or GeoPackage formats along with custom map icons, enabling rapid visualization and cartography of the region&#039;s infrastructure.</p><h3>Main files</h3>
+<ul><li><a onclick="gtag('event', 'pbf', {'locat': 'bihar'});" href='/asia/india/bihar.pbf'>[bihar.pbf]</a> - for osm2pgsql, Osmium, Osmosis, imposm, mkgmap, and others. This file was last modified 1 hour ago and contains all OSM data up to November 18 2026 00:00:00 UTC. File size: 84.44MB; MD5 sum: <a href='/asia/india/bihar.md5'>89f68fedd1667f76671651fcd6d86b06</a>.</li></ul>
+
+<h3>Additional Files</h3>
+<ul><li><a onclick="gtag('event', 'poly', {'locat': 'bihar'});" href='/asia/india/bihar.poly'>[bihar.poly]</a> - file that describes the extent of this region. <a href='https://wiki.openstreetmap.org/wiki/Osmosis/Polygon_Filter_File_Format' target='_blank'>About POLY format</a></li></ul>
+<ul><li><a onclick="gtag('event', 'geojson', {'locat': 'bihar'});" href='/asia/india/bihar.geojson'>[bihar.geojson]</a> - file that describes the extent of this region. <a href='https://en.wikipedia.org/wiki/GeoJSON' target='_blank'>About GeoJSON format</a></li></ul></div>
+</div>
+
+
+  <div class="row">
+    <div class="col-sm-6"></div>
+ <div class="col-sm-6">
+  <div id="mapid"></div>
+  
+  <script>
+    function mapstyle(feature) {return{fillColor:"#fff",color:"#f00",weight:'2',fillOpacity:0.3	};   }
+    function loadjson(jsonname)
+        {
+
+
+var json = [];
+fetch(jsonname).then(response => json = response.json());
+
+            if (jsonLayer) map.removeLayer(jsonLayer); 
+
+ var jsonLayer = L.geoJSON(json,{style:mapstyle}).addTo(basicMap);
+            //basicMap.addLayer(jsonLayer);
+        }
+
+    
+    var basicMap = L.map('mapid').setView([0, 0],1);
+
+
+  // 01.09.2026: временно на тайлы FAU Erlangen вместо CartoDB (по просьбе пользователя).
+  L.tileLayer('https://osm.rrze.fau.de/osmhd/{z}/{x}/{y}.png', {
+    attribution: '&copy; <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\">OpenStreetMap contributors</a>'
+  }).addTo(basicMap);
+
+var geojsonLayer = new L.GeoJSON.AJAX("/asia/india/bihar.geojson");
+geojsonLayer.addTo(basicMap);
+
+   //loadjson('/asia/india/bihar.geojson');
+	 
+  </script>
+ </div>
+    </div>
+
+<div class="row"><div class="col-sm-12">
+
+
+  <h2>Prepared geodata of Bihar   <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#myModal"> 
+    Order for € 14  </button>
+</h2>
+<p>You are getting:</p>
+<ul>
+  <li> Fresh geo data from the Openstreetmap project in ESRI Shape or Geopackage format</li>
+  <li> If necessary, we can provide data in the following formats: GeoJSON, CSV, TAB</li>
+  <li> Ready-made project for the QGIS 3 mapping program</li>
+  <li>Styles for all layers<br>
+    </li>
+  <li>150+ icons</li>
+</ul>
+<h3>Samples of maps</h3>  
+
+<!-- Carousel -->
+<div id="demo2" class="carousel slide" data-bs-ride="carousel2" >
+
+
+  <!-- The slideshow/carousel -->
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="/img/osm1.webp" alt="Sample of map" class="d-block w-100">
+    </div>
+    <div class="carousel-item">
+      <img src="/img/osm2.webp" alt="Sample of map" class="d-block w-100">
+    </div>
+    <div class="carousel-item">
+      <img src="/img/osm3.webp" alt="Sample of map" class="d-block w-100">
+    </div>
+    <div class="carousel-item">
+      <img src="/img/osm4.webp" alt="Sample of map" class="d-block w-100">
+    </div>
+    <div class="carousel-item">
+      <img src="/img/osm5.webp" alt="Sample of map" class="d-block w-100">
+    </div>
+    <div class="carousel-item">
+      <img src="/img/osm6.webp" alt="Sample of map" class="d-block w-100">
+    </div>
+    <div class="carousel-item">
+      <img src="/img/osm7.webp" alt="Sample of map" class="d-block w-100">
+    </div>
+    <div class="carousel-item">
+      <img src="/img/osm8.webp" alt="Sample of map" class="d-block w-100">
+    </div>
+  </div>
+
+  <!-- Left and right controls/icons -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#demo2" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#demo2" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+<p>&nbsp;</p>
+<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#myModal">
+    Order for € 14  </button>
+<p>&nbsp;</p>
+
+
+<h3>Bihar map layers</h3>
+<div id="accordion"><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse21"><td colspan="4"><h5>Amenity (areas) <span class="badge bg-primary">1364</span></h5>      </a>
+    </div>
+    <div id="collapse21" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer:<ul>   <li>osm_id — ID in OSM base</li>   <li>name — Local name</li>   <li>name_en — Name in English</li>   <li>religion — religion field value</li>   <li>amenity — amenity field value</li>   <li>landuse — landuse field value</li>   <li>leisure — leisure field value</li>   <li>sport — sport field value</li>   <li>type — type field value</li>   <li>way — Geometry   </li> </ul><img src="/img/Terr.webp" alt="Amenity (areas)"  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse22"><td colspan="4"><h5>Amenity (points) <span class="badge bg-primary">5459</span></h5>      </a>
+    </div>
+    <div id="collapse22" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer:<ul>   <li>osm_id — ID in OSM base</li>   <li>name — Local name</li>   <li>name_en — Name in English</li>   <li>religion — religion field value</li>   <li>amenity — amenity field value</li>   <li>landuse — landuse field value</li>   <li>leisure — leisure field value</li>   <li>sport — sport field value</li>   <li>type — type field value</li>   <li>way — Geometry   </li> </ul><img src="/img/Amenity.webp" alt="Amenity (points)"  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse23"><td colspan="4"><h5>Barriers (lines) <span class="badge bg-primary">1511</span></h5>      </a>
+    </div>
+    <div id="collapse23" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer:<ul>   <li>osm_id — ID in OSM base</li>   <li>barrier — barrier field value</li>   <li>way — Geometry   </li> </ul><img src="/img/Fence.webp" alt="Barriers (lines)"  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse24"><td colspan="4"><h5>Boundary (areas) <span class="badge bg-primary">852</span></h5>      </a>
+    </div>
+    <div id="collapse24" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer: <ul>   <li>osm_id — ID in OSM base</li>   <li>name — Local name</li>   <li>name_en — Name in English</li>   <li>admin_level - Grade of administrative level  </li><li>way — Geometry<br>   </li> </ul><img src="/img/Boundary2.webp" alt="Boundary (areas)"  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse25"><td colspan="4"><h5>Boundary (lines) <span class="badge bg-primary">1567</span></h5>      </a>
+    </div>
+    <div id="collapse25" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer: <ul>   <li>osm_id — ID in OSM base</li>   <li>name — Local name</li>   <li>name_en — Name in English</li>   <li>admin_level - Grade of administrative level<br>   </li><li>way — Geometry   </li> </ul><img src="/img/Boundary.webp" alt="Boundary (lines)"  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse26"><td colspan="4"><h5>Building <span class="badge bg-primary">471306</span></h5>      </a>
+    </div>
+    <div id="collapse26" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer:<ul>   <li>osm_id — ID in OSM base</li>   <li>name — Local name</li>   <li>name_en — Name in English</li>   <li>building — building field value</li>   <li>b_level — building:levels field value</li>   <li>a_numb — addr:housenumber  field value</li>   <li>way — Geometry<br>   </li> </ul><img src="/img/Building-aria.webp" alt="Building"  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse27"><td colspan="4"><h5>Buildings (points) <span class="badge bg-primary">85</span></h5>      </a>
+    </div>
+    <div id="collapse27" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer:<ul>   <li>osm_id — ID in OSM base</li>   <li>name — Local name</li>   <li>name_en — Name in English</li>   <li>building — building field value</li>   <li>b_level — building:levels field value</li>   <li>a_numb — addr:housenumber  field value</li>   <li>way — Geometry   </li> </ul><img src="/img/Building-points.webp" alt="Buildings (points)"  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse28"><td colspan="4"><h5>Surfaces and land use <span class="badge bg-primary">46840</span></h5>      </a>
+    </div>
+    <div id="collapse28" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer:<ul>   <li>osm_id — ID in OSM base</li>   <li>name — Local name</li>   <li>name_en — Name in English</li>   <li>natural — Natural field value</li>   <li>landuse  — Landuse field value</li>   <li>wood  — Wood field is not null</li>   <li>leisure  — Leisure field value</li>   <li>way — Geometry<br>   </li> </ul><img src="/img/Landuse.webp" alt="Surfaces and land use"  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse29"><td colspan="4"><h5>Leisure (areas) <span class="badge bg-primary">601</span></h5>      </a>
+    </div>
+    <div id="collapse29" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer:<ul>   <li>osm_id — ID in OSM base</li>   <li>name — Local name</li>   <li>name_en — Name in English</li>   <li>leisure — leisure field value</li>   <li>way — Geometry  </li> </ul></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse210"><td colspan="4"><h5>Leisure (points) <span class="badge bg-primary">218</span></h5>      </a>
+    </div>
+    <div id="collapse210" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer:<ul>   <li>osm_id — ID in OSM base</li>   <li>name — Local name</li>   <li>name_en — Name in English</li>   <li>leisure — leisure field value</li>   <li>way — Geometry  </li> </ul><img src="/img/Leisure.webp" alt="Leisure (points)"  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse211"><td colspan="4"><h5>Man made objects (points) <span class="badge bg-primary">1245</span></h5>      </a>
+    </div>
+    <div id="collapse211" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer:<ul>   <li>osm_id — ID in OSM base</li>   <li>name — Local name</li>   <li>man_made  — man_made field valu</li>   <li>tower_type — tower:type field value</li>   <li>way — Geometry  </li> </ul></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse212"><td colspan="4"><h5>Natural (points) <span class="badge bg-primary">2230</span></h5>      </a>
+    </div>
+    <div id="collapse212" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer:<ul>   <li>osm_id — ID in OSM base</li>   <li>name — Local name</li>   <li>natural — natural field value</li>   <li>way — Geometry  </li> </ul></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse213"><td colspan="4"><h5>Parking (areas) <span class="badge bg-primary">55</span></h5>      </a>
+    </div>
+    <div id="collapse213" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer:<ul>   <li>osm_id — ID in OSM base</li>   <li>name — Local name</li>   <li>name_en — Name in English</li>   <li>AMENITY — AMENITY field value</li>   <li>way — Geometry  </li> </ul><img src="/img/Parking.webp" alt="Parking (areas)"  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse214"><td colspan="4"><h5>Parking (points) <span class="badge bg-primary">37</span></h5>      </a>
+    </div>
+    <div id="collapse214" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer:<ul>   <li>osm_id — ID in OSM base</li>   <li>name — Local name</li>   <li>name_en — Name in English</li>   <li>AMENITY — AMENITY field value</li>   <li>way — Geometry  </li> </ul><img src="/img/Parking.webp" alt="Parking (points)"  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse215"><td colspan="4"><h5>Places (areas) <span class="badge bg-primary">563</span></h5>      </a>
+    </div>
+    <div id="collapse215" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer:<ul>   <li>osm_id — ID in OSM base</li>   <li>name — Local name</li>   <li>name_en — Name in English</li>   <li>place — place  field value</li>   <li>official_s — official_status field value</li>   <li>POPULATION —  POPULATION field value</li>   <li>way — Geometry   </li> </ul></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse216"><td colspan="4"><h5>Places (points) <span class="badge bg-primary">2691</span></h5>      </a>
+    </div>
+    <div id="collapse216" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer:<ul>   <li>osm_id — ID in OSM base</li>   <li>name — Local name</li>   <li>name_en — Name in English</li>   <li>place — place  field value</li>   <li>official_s — official_status field value</li>   <li>POPULATION —  POPULATION field value</li>   <li>is_capital —  is_capital field value</li>   <li>admin_level — Administrative grade value</li>   <li>capital —  capital field value</li>   <li>way — Geometry   </li> </ul><img src="/img/Settlements.webp" alt="Places (points)"  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse217"><td colspan="4"><h5>Power lines <span class="badge bg-primary">1761</span></h5>      </a>
+    </div>
+    <div id="collapse217" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer:<ul>   <li>osm_id — ID in OSM base</li>   <li>name — Local name</li>   <li>POWER —  POWER field value</li>   <li>VOLTAGE —  VOLTAGE field value</li>   <li>way — Geometry   </li> </ul><img src="/img/Power.webp" alt="Power lines"  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse218"><td colspan="4"><h5>Power line towers <span class="badge bg-primary">64462</span></h5>      </a>
+    </div>
+    <div id="collapse218" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer:<ul>   <li>osm_id — ID in OSM base</li>   <li>name — Local name</li>   <li>POWER —  POWER field value</li>   <li>VOLTAGE —  VOLTAGE field value</li>   <li>way — Geometry   </li> </ul><img src="/img/Power.webp" alt="Power line towers"  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse219"><td colspan="4"><h5>Railway platforms <span class="badge bg-primary">312</span></h5>      </a>
+    </div>
+    <div id="collapse219" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer:<ul>   <li>osm_id — ID in OSM base</li>   <li>name — Local name</li>   <li>name_en — Name in English</li>   <li>RAILWAY — RAILWAY field value</li>   <li>way — Geometry<br>   </li> </ul><img src="/img/Platforms.webp" alt="Railway platforms"  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse220"><td colspan="4"><h5>Railways <span class="badge bg-primary">5428</span></h5>      </a>
+    </div>
+    <div id="collapse220" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer:<ul>   <li>osm_id — ID in OSM base</li>   <li>name — Local name</li>   <li>name_en — Name in English</li>   <li>RAILWAY — RAILWAY field value</li>   <li>traction — traction field value</li>   <li>service — service field value</li>   <li>BRIDGE — BRIDGE field value</li>   <li>TUNNEL — TUNNEL field value</li>   <li>way — Geometry<br>   </li> </ul><img src="/img/Railways.webp" alt="Railways"  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse221"><td colspan="4"><h5>Railways (points) <span class="badge bg-primary">8262</span></h5>      </a>
+    </div>
+    <div id="collapse221" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer: <ul>   <li>osm_id — ID in OSM base</li>   <li>name — Local name</li>   <li>name_en — Name in English</li>   <li>RAILWAY — RAILWAY field value</li>   <li> public_transport — public_transport field value</li>   <li>    tram — tram field value</li>   <li>station — station field value</li>   <li>way — Geometry<br>   </li> </ul><img src="/img/Station.webp" alt="Railways (points)"  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse222"><td colspan="4"><h5>Religion (areas) <span class="badge bg-primary">373</span></h5>      </a>
+    </div>
+    <div id="collapse222" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer:<ul>   <li>osm_id — ID in OSM base</li>   <li>name — Local name</li>   <li>name_en — Name in English</li>   <li>religion — religion field value</li>   <li>way — Geometry   </li> </ul><img src="/img/Terr.webp" alt="Religion (areas)"  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse223"><td colspan="4"><h5>Religion (points) <span class="badge bg-primary">699</span></h5>      </a>
+    </div>
+    <div id="collapse223" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer:<ul>   <li>osm_id — ID in OSM base</li>   <li>name — Local name</li>   <li>name_en — Name in English</li>   <li>religion — religion field value</li>   <li>way — Geometry   </li> </ul><img src="/img/Religion.webp" alt="Religion (points)"  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse224"><td colspan="4"><h5>Roadside service <span class="badge bg-primary">1</span></h5>      </a>
+    </div>
+    <div id="collapse224" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer:<ul>   <li>osm_id — ID in OSM base</li>   <li>name — Local name</li>   <li>name_en — Name in English</li>   <li>ref — ref field value</li>   <li>HIGHWAY — HIGHWAY field value</li>    <li>way — Geometry   </li> </ul></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse225"><td colspan="4"><h5>Roads <span class="badge bg-primary">586790</span></h5>      </a>
+    </div>
+    <div id="collapse225" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer:<ul>   <li>osm_id — ID in OSM base</li>   <li>name — Local name</li>   <li>name_en — Name in English</li>   <li>ref — ref field value</li>   <li>HIGHWAY — HIGHWAY field value</li>   <li>cycle — cycle field value</li>   <li>horse — horse field value</li>   <li>foot — foot field value</li>   <li>lanes — lanes field value</li>   <li>toll — toll field value</li>   <li>width — width field value</li>   <li>way — Geometry   </li> </ul><img src="/img/Roads.webp" alt="Roads"  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse226"><td colspan="4"><h5>Road infrastructure <span class="badge bg-primary">907</span></h5>      </a>
+    </div>
+    <div id="collapse226" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer:<ul>   <li>osm_id — ID in OSM base</li>   <li>name — Local name</li>   <li>name_en — Name in English</li>   <li>HIGHWAY — HIGHWAY field value</li>   <li>railway  — railway field value</li>   <li>way — Geometry   </li> </ul><img src="/img/Roadinf.webp" alt="Road infrastructure"  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse227"><td colspan="4"><h5>Shop (areas) <span class="badge bg-primary">153</span></h5>      </a>
+    </div>
+    <div id="collapse227" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer:<ul>   <li>osm_id — ID in OSM base</li>   <li>name — Local name</li>   <li>name_en — Name in English</li>   <li>shop — shop field value</li>   <li>way — Geometry  </li> </ul><img src="/img/Terr.webp" alt="Shop (areas)"  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse228"><td colspan="4"><h5>Shops (points) <span class="badge bg-primary">1887</span></h5>      </a>
+    </div>
+    <div id="collapse228" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer:<ul>   <li>osm_id — ID in OSM base</li>   <li>name — Local name</li>   <li>name_en — Name in English</li>   <li>shop — shop field value</li>   <li>way — Geometry  </li> </ul><img src="/img/Shop.webp" alt="Shops (points)"  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse229"><td colspan="4"><h5>Sport (areas) <span class="badge bg-primary">124</span></h5>      </a>
+    </div>
+    <div id="collapse229" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer:<ul>   <li>osm_id — ID in OSM base</li>   <li>name — Local name</li>   <li>name_en — Name in English</li>   <li>sport — sport field value</li>   <li>way — Geometry  </li> </ul><img src="/img/Terr.webp" alt="Sport (areas)"  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse230"><td colspan="4"><h5>Sport (points) <span class="badge bg-primary">27</span></h5>      </a>
+    </div>
+    <div id="collapse230" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer:<ul>   <li>osm_id — ID in OSM base</li>   <li>name — Local name</li>   <li>name_en — Name in English</li>   <li>sport — sport field value</li>   <li>way — Geometry  </li> </ul><img src="/img/Sport.webp" alt="Sport (points)"  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse231"><td colspan="4"><h5>Tourism (areas) <span class="badge bg-primary">104</span></h5>      </a>
+    </div>
+    <div id="collapse231" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer:<ul>   <li>osm_id — ID in OSM base</li>   <li>name — Local name</li>   <li>name_en — Name in English</li>   <li>TOURISM — TOURISM field value</li>   <li>information — information field value</li>   <li>historic — historic field value</li>   <li>way — Geometry   </li> </ul><img src="/img/Terr.webp" alt="Tourism (areas)"  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse232"><td colspan="4"><h5>Tourism (points) <span class="badge bg-primary">440</span></h5>      </a>
+    </div>
+    <div id="collapse232" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer:<ul>   <li>osm_id — ID in OSM base</li>   <li>name — Local name</li>   <li>name_en — Name in English</li>   <li>TOURISM — TOURISM field value</li>   <li>information — information field value</li>   <li>historic — historic field value</li>   <li>way — Geometry   </li> </ul><img src="/img/Tourism.webp" alt="Tourism (points)"  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse233"><td colspan="4"><h5>Routes <span class="badge bg-primary">43</span></h5>      </a>
+    </div>
+    <div id="collapse233" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer:<ul>   <li>osm_id — ID in OSM base</li>   <li>name — Local name</li>   <li>name_en — Name in English</li>   <li> ROUTE — ROUTE field value</li>   <li>REF — REF field value</li>   <li>OPERATOR — OPERATOR field value</li>   <li>way — Geometry   </li> </ul><img src="/img/Routes.webp" alt="Routes"  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse234"><td colspan="4"><h5>Streams and ditches <span class="badge bg-primary">7894</span></h5>      </a>
+    </div>
+    <div id="collapse234" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer:<ul>   <li>osm_id — ID in OSM base</li>   <li>name — Local name</li>   <li>name_en — Name in English</li>   <li> WATERWAY — WATERWAY field value</li>   <li>way — Geometry   </li> </ul><img src="/img/Streems.webp" alt="Streams and ditches"  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse235"><td colspan="4"><h5>Lakes, swamps and large rivers <span class="badge bg-primary">15206</span></h5>      </a>
+    </div>
+    <div id="collapse235" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer:<ul>   <li>osm_id — ID in OSM base</li>   <li>name — Local name</li>   <li>name_en — Name in English</li>   <li>natural — Natural field value</li>   <li>landuse  — Landuse field value</li>   <li>water  — Water field is not null</li>   <li>waterway  — Waterway field value</li>   <li>way — Geometry<br>   </li> </ul><img src="/img/Hydro.webp" alt="Lakes, swamps and large rivers"  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse236"><td colspan="4"><h5>Coastline <span class="badge bg-primary">1</span></h5>      </a>
+    </div>
+    <div id="collapse236" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer:<ul>   <li>id — Local ID</li> </ul><img src="/img/Land.webp" alt="Coastline" class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse237"><td colspan="4"><h5>Land border <span class="badge bg-primary">1</span></h5>      </a>
+    </div>
+    <div id="collapse237" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer:<ul>   <li>id — Local ID</li> </ul><img src="/img/Land.webp" alt="Land border" class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse238"><td colspan="4"><h5>Ocean border <span class="badge bg-primary">1</span></h5>      </a>
+    </div>
+    <div id="collapse238" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body">Fields of layer:<ul>   <li>id — Local ID</li> </ul><img src="/img/Land.webp" alt="Ocean border" class="img-fluid"></div>
+    </div>
+  </div></div><button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#myModal">
+    Order for € 14  </button>
+
+<h3>Legend  of map of Bihar and sample project</h3>  
+
+<!-- Carousel -->
+<div id="demo" class="carousel slide" data-bs-ride="carousel" style="max-width:720px;">
+
+
+  <!-- The slideshow/carousel -->
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="/img/legend1.png" alt="Legend of map of Bihar" class="d-block w-100">
+    </div>
+    <div class="carousel-item">
+      <img src="/img/legend2.png" alt="Legend of map of Bihar" class="d-block w-100">
+    </div>
+    <div class="carousel-item">
+      <img src="/img/legend3.png" alt="Legend of map of Bihar" class="d-block w-100">
+    </div>
+    <div class="carousel-item">
+      <img src="/img/legend4.png" alt="Legend of map of Bihar" class="d-block w-100">
+    </div>
+    <div class="carousel-item">
+      <img src="/img/legend5.png" alt="Legend of map of Bihar" class="d-block w-100">
+    </div>
+    <div class="carousel-item">
+      <img src="/img/legend.webp" alt="Sample of project of Bihar for QGIS 3" class="d-block w-100">
+    </div>
+  </div>
+
+  <!-- Left and right controls/icons -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#demo" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#demo" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+
+<h3>Statistics on objects in the Bihar</h3>
+<div id="accordion"><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse1"><td colspan="4"><h5>Boundary / Boundary (lines)</h5>      </a>
+    </div>
+    <div id="collapse1" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>Countries</td><td>lines</td><td>admin_level = '<i>2'</td><td>278</td></tr><tr><td>Administrative level 4</td><td>lines</td><td>admin_level = '<i>4'</td><td>184</td></tr><tr><td>Administrative level 5</td><td>lines</td><td>admin_level = '<i>5'</td><td>491</td></tr><tr><td>Administrative level 6</td><td>lines</td><td>admin_level = '<i>6'</td><td>14</td></tr><tr><td>Administrative level 8</td><td>lines</td><td>admin_level = '<i>8'</td><td>3</td></tr><tr><td>Administrative level 9</td><td>lines</td><td>admin_level = '<i>9'</td><td>436</td></tr><tr><td>Administrative level 10</td><td>lines</td><td>admin_level = '<i>10'</td><td>37</td></tr></tbody></table><img src="/img/Boundary.webp" alt=".$row2[6]."  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse2"><td colspan="4"><h5>Boundary / Boundary (Polygons)</h5>      </a>
+    </div>
+    <div id="collapse2" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>Countries</td><td>polygons</td><td>admin_level = '<i>2'</td><td>1</td></tr><tr><td>Administrative level 4</td><td>polygons</td><td>admin_level = '<i>4'</td><td>1</td></tr><tr><td>Administrative level 5</td><td>polygons</td><td>admin_level = '<i>5'</td><td>38</td></tr><tr><td>Administrative level 6</td><td>polygons</td><td>admin_level = '<i>6'</td><td>538</td></tr><tr><td>Administrative level 8</td><td>polygons</td><td>admin_level = '<i>8'</td><td>4</td></tr><tr><td>Administrative level 9</td><td>polygons</td><td>admin_level = '<i>9'</td><td>171</td></tr><tr><td>Administrative level 10</td><td>polygons</td><td>admin_level = '<i>10'</td><td>75</td></tr><tr><td>Places</td><td>polygons</td><td>place  =  '<i>city</i>' / place  =  '<i>town</i>' / place  =  '<i>village</i>' / place  =  '<i>hamlet</i>' / place  =  '<i>locality</i>' / place  =  '<i>suburb</i>' / place  =  '<i>island</i>' / place  =  '<i>farm</i>' / place  =  '<i>isolated_dwelling'</td><td>522</td></tr></tbody></table><img src="/img/Boundary2.webp" alt=".$row2[6]."  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse3"><td colspan="4"><h5>Boundary of settlements and territories</h5>      </a>
+    </div>
+    <div id="collapse3" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>City</td><td>polygons</td><td>place = '<i>city'</td><td>13</td></tr><tr><td>Town</td><td>polygons</td><td>place = '<i>town'</td><td>30</td></tr><tr><td>Village</td><td>polygons</td><td>place = '<i>village'</td><td>385</td></tr><tr><td>Hamlet</td><td>polygons</td><td>place = '<i>hamlet'</td><td>13</td></tr><tr><td>Locality</td><td>polygons</td><td>place = '<i>locality'</td><td>5</td></tr><tr><td>Suburb</td><td>polygons</td><td>place = '<i>suburb'</td><td>5</td></tr><tr><td>Island</td><td>polygons</td><td>place = '<i>island'</td><td>27</td></tr><tr><td>Isolated dwelling</td><td>polygons</td><td>place = '<i>isolated_dwelling'</td><td>44</td></tr></tbody></table></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse4"><td colspan="4"><h5>Building (points)</h5>      </a>
+    </div>
+    <div id="collapse4" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>Building</td><td>points</td><td>building  is  not  '<i>'</td><td>85</td></tr></tbody></table><img src="/img/Building-points.webp" alt=".$row2[6]."  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse5"><td colspan="4"><h5>Building (polygons)</h5>      </a>
+    </div>
+    <div id="collapse5" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>Building</td><td>polygons</td><td>building  is  not  '<i>'</td><td>471313</td></tr><tr><td>Dominants</td><td>polygons</td><td>building  =  '<i>church</i>' / building  =  '<i>government</i>' / building  =  '<i>cathedral</i>' / building  =  '<i>public</i>' / building  =  '<i>hospital</i>' / building  =  '<i>train_station</i>' / building  =  '<i>chapel</i>' / building  =  '<i>college</i>' / building  =  '<i>university'</td><td>326</td></tr><tr><td>Schools and kindergartens</td><td>polygons</td><td>building  =  '<i>school</i>' / building  =  '<i>kindergarten'</td><td>264</td></tr><tr><td>Under construction</td><td>polygons</td><td>building  =  '<i>construction'</td><td>46</td></tr></tbody></table><img src="/img/Building-aria.webp" alt=".$row2[6]."  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse6"><td colspan="4"><h5>Facilities and services / Facilities</h5>      </a>
+    </div>
+    <div id="collapse6" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>bicycle parking</td><td>points</td><td>amenity = '<i>bicycle_parking'</td><td>9</td></tr><tr><td>police</td><td>points</td><td>amenity = '<i>police'</td><td>71</td></tr><tr><td>fire station</td><td>points</td><td>amenity = '<i>fire_station'</td><td>4</td></tr><tr><td>post box</td><td>points</td><td>amenity = '<i>post_box'</td><td>1</td></tr><tr><td>post office</td><td>points</td><td>amenity = '<i>post_office'</td><td>55</td></tr><tr><td>telephone</td><td>points</td><td>amenity = '<i>telephone'</td><td>2</td></tr><tr><td>library</td><td>points</td><td>amenity = '<i>library'</td><td>37</td></tr><tr><td>townhall</td><td>points</td><td>amenity = '<i>townhall'</td><td>8</td></tr><tr><td>courthouse</td><td>points</td><td>amenity = '<i>courthouse'</td><td>8</td></tr><tr><td>community centre</td><td>points</td><td>amenity = '<i>community_centre'</td><td>17</td></tr><tr><td>cemetery</td><td>points</td><td>amenity  =  '<i>grave_yard</i>' / landuse = '<i>cemetery'</td><td>4</td></tr><tr><td>marketplace</td><td>points</td><td>amenity = '<i>marketplace'</td><td>41</td></tr><tr><td>recycling</td><td>points</td><td>amenity = '<i>recycling'</td><td>6</td></tr><tr><td>university</td><td>points</td><td>amenity = '<i>university'</td><td>5</td></tr><tr><td>school</td><td>points</td><td>amenity = '<i>school'</td><td>736</td></tr><tr><td>kindergarten</td><td>points</td><td>amenity = '<i>kindergarten'</td><td>5</td></tr><tr><td>college</td><td>points</td><td>amenity = '<i>college'</td><td>61</td></tr><tr><td>pharmacy</td><td>points</td><td>amenity = '<i>pharmacy'</td><td>102</td></tr><tr><td>hospital</td><td>points</td><td>amenity = '<i>hospital'</td><td>785</td></tr><tr><td>clinic</td><td>points</td><td>amenity = '<i>clinic'</td><td>568</td></tr><tr><td>doctors</td><td>points</td><td>amenity = '<i>doctors'</td><td>133</td></tr><tr><td>dentist</td><td>points</td><td>amenity = '<i>dentist'</td><td>117</td></tr><tr><td>veterinary</td><td>points</td><td>amenity = '<i>veterinary'</td><td>2</td></tr><tr><td>theatre</td><td>points</td><td>amenity = '<i>theatre'</td><td>3</td></tr><tr><td>nightclub</td><td>points</td><td>amenity = '<i>nightclub'</td><td>1</td></tr><tr><td>cinema</td><td>points</td><td>amenity = '<i>cinema'</td><td>21</td></tr><tr><td>swimming pool</td><td>points</td><td>amenity  =  '<i>swimming_pool</i>' / leisure = '<i>swimming_pool</i>' / sport = '<i>swimming</i>' / leisure = '<i>water_park'</td><td>4</td></tr><tr><td>restaurant</td><td>points</td><td>amenity = '<i>restaurant'</td><td>302</td></tr><tr><td>fast food</td><td>points</td><td>amenity = '<i>fast_food'</td><td>139</td></tr><tr><td>cafe</td><td>points</td><td>amenity = '<i>cafe'</td><td>102</td></tr><tr><td>bar, biergarten</td><td>points</td><td>amenity  =  '<i>bar</i>' / amenity  =  '<i>biergarten'</td><td>12</td></tr><tr><td>food court</td><td>points</td><td>amenity = '<i>food_court'</td><td>10</td></tr><tr><td>shelter</td><td>points</td><td>amenity = '<i>shelter'</td><td>9</td></tr><tr><td>car rental</td><td>points</td><td>amenity = '<i>car_rental'</td><td>5</td></tr><tr><td>car wash</td><td>points</td><td>amenity = '<i>car_wash'</td><td>13</td></tr><tr><td>bicycle rental</td><td>points</td><td>amenity = '<i>bicycle_rental'</td><td>1</td></tr><tr><td>bank</td><td>points</td><td>amenity = '<i>bank'</td><td>248</td></tr><tr><td>atm</td><td>points</td><td>amenity = '<i>atm'</td><td>188</td></tr><tr><td>toilets</td><td>points</td><td>amenity = '<i>toilets'</td><td>43</td></tr><tr><td>bench</td><td>points</td><td>amenity = '<i>bench'</td><td>100</td></tr><tr><td>drinking water</td><td>points</td><td>amenity = '<i>drinking_water'</td><td>55</td></tr><tr><td>fuel</td><td>points</td><td>amenity = '<i>fuel'</td><td>138</td></tr><tr><td>bus station</td><td>points/polygons</td><td>amenity = '<i>bus_station'</td><td>63</td></tr><tr><td>taxi</td><td>points/polygons</td><td>amenity = '<i>taxi'</td><td>12</td></tr><tr><td>airport</td><td>points/polygons</td><td>amenity  =  '<i>airport</i>' / aeroway = '<i>aerodrome</i>' + type is  not '<i>airstrip'</td><td>21</td></tr><tr><td>ferry terminal</td><td>points/polygons</td><td>amenity = '<i>ferry_terminal'</td><td>8</td></tr></tbody></table><img src="/img/Amenity.webp" alt=".$row2[6]."  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse7"><td colspan="4"><h5>Facilities and Services / Places of Worship</h5>      </a>
+    </div>
+    <div id="collapse7" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>Christian churches</td><td>points</td><td>amenity = '<i>place_of_worship</i>' + religion = '<i>christian'</td><td>15</td></tr><tr><td>Mosque</td><td>points</td><td>amenity = '<i>place_of_worship</i>' + religion = '<i>muslim'</td><td>77</td></tr><tr><td>Buddhist temple</td><td>points</td><td>amenity = '<i>place_of_worship</i>' + religion = '<i>buddhist'</td><td>60</td></tr><tr><td>Hindu temple</td><td>points</td><td>amenity = '<i>place_of_worship</i>' + religion = '<i>hindu'</td><td>521</td></tr><tr><td>Sikh temple</td><td>points</td><td>amenity = '<i>place_of_worship</i>' + religion = '<i>sikh'</td><td>3</td></tr></tbody></table><img src="/img/Religion.webp" alt=".$row2[6]."  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse8"><td colspan="4"><h5>Facilities and services / Recreation</h5>      </a>
+    </div>
+    <div id="collapse8" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>fishing</td><td>points</td><td>leisure = '<i>fishing'</td><td>1</td></tr><tr><td>playground</td><td>points/polygons</td><td>leisure = '<i>playground'</td><td>69</td></tr><tr><td>sports centre</td><td>points/polygons</td><td>leisure = '<i>sports_centre'</td><td>8</td></tr><tr><td>stadium</td><td>points/polygons</td><td>leisure = '<i>stadium'</td><td>35</td></tr><tr><td>track</td><td>points</td><td>leisure = '<i>track'</td><td>1</td></tr></tbody></table><img src="/img/Leisure.webp" alt=".$row2[6]."  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse9"><td colspan="4"><h5>Facilities and Services / Shops and Services</h5>      </a>
+    </div>
+    <div id="collapse9" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>supermarket, general</td><td>points</td><td>shop  =  '<i>supermarket</i>' / shop  =  '<i>general'</td><td>186</td></tr><tr><td>bakery</td><td>points</td><td>shop = '<i>bakery'</td><td>22</td></tr><tr><td>kiosk</td><td>points</td><td>shop = '<i>kiosk'</td><td>24</td></tr><tr><td>mall</td><td>points</td><td>shop = '<i>mall'</td><td>36</td></tr><tr><td>department store</td><td>points</td><td>shop = '<i>department_store'</td><td>12</td></tr><tr><td>convenience</td><td>points</td><td>shop = '<i>convenience'</td><td>45</td></tr><tr><td>clothes</td><td>points</td><td>shop = '<i>clothes'</td><td>161</td></tr><tr><td>florist</td><td>points</td><td>shop = '<i>florist'</td><td>13</td></tr><tr><td>chemist</td><td>points</td><td>shop = '<i>chemist'</td><td>10</td></tr><tr><td>books</td><td>points</td><td>shop = '<i>books'</td><td>18</td></tr><tr><td>butcher</td><td>points</td><td>shop = '<i>butcher'</td><td>22</td></tr><tr><td>shoes</td><td>points</td><td>shop = '<i>shoes'</td><td>40</td></tr><tr><td>alcohol, beverages</td><td>points</td><td>shop  =  '<i>alcohol</i>' / shop  =  '<i>beverages'</td><td>7</td></tr><tr><td>optician</td><td>points</td><td>shop = '<i>optician'</td><td>14</td></tr><tr><td>jewelry</td><td>points</td><td>shop = '<i>jewelry'</td><td>62</td></tr><tr><td>gift</td><td>points</td><td>shop = '<i>gift'</td><td>17</td></tr><tr><td>sports</td><td>points</td><td>shop = '<i>sports'</td><td>4</td></tr><tr><td>stationery</td><td>points</td><td>shop = '<i>stationery'</td><td>41</td></tr><tr><td>outdoor</td><td>points</td><td>shop = '<i>outdoor'</td><td>2</td></tr><tr><td>mobile phone</td><td>points</td><td>shop = '<i>mobile_phone'</td><td>36</td></tr><tr><td>toys</td><td>points</td><td>shop = '<i>toys'</td><td>8</td></tr><tr><td>greengrocer</td><td>points</td><td>shop = '<i>greengrocer'</td><td>24</td></tr><tr><td>beauty</td><td>points</td><td>shop = '<i>beauty'</td><td>22</td></tr><tr><td>video</td><td>points</td><td>shop = '<i>video'</td><td>3</td></tr><tr><td>car</td><td>points</td><td>shop = '<i>car'</td><td>18</td></tr><tr><td>bicycle</td><td>points</td><td>shop = '<i>bicycle'</td><td>7</td></tr><tr><td>doityourself, hardwar</td><td>points</td><td>shop  =  '<i>doityourself</i>' / shop  =  '<i>hardware'</td><td>48</td></tr><tr><td>furniture</td><td>points</td><td>shop = '<i>furniture'</td><td>29</td></tr><tr><td>computer</td><td>points</td><td>shop = '<i>computer'</td><td>12</td></tr><tr><td>garden centre</td><td>points</td><td>shop = '<i>garden_centre'</td><td>6</td></tr><tr><td>hairdresser</td><td>points</td><td>shop = '<i>hairdresser'</td><td>44</td></tr><tr><td>car repair</td><td>points</td><td>shop = '<i>car_repair'</td><td>19</td></tr></tbody></table><img src="/img/Shop.webp" alt=".$row2[6]."  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse10"><td colspan="4"><h5>Facilities and services / Sports facilities</h5>      </a>
+    </div>
+    <div id="collapse10" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>fitness</td><td>points</td><td>sport = '<i>fitness'</td><td>2</td></tr><tr><td>motor</td><td>points</td><td>sport = '<i>motor'</td><td>1</td></tr><tr><td>table tennis</td><td>points</td><td>sport = '<i>table_tennis'</td><td>10</td></tr><tr><td>volleyball</td><td>points</td><td>sport = '<i>volleyball'</td><td>1</td></tr></tbody></table><img src="/img/Sport.webp" alt=".$row2[6]."  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse11"><td colspan="4"><h5>Facilities and services / Tourist facilities</h5>      </a>
+    </div>
+    <div id="collapse11" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>artwork</td><td>points/polygons</td><td>tourism = '<i>artwork'</td><td>44</td></tr><tr><td>attraction</td><td>points/polygons</td><td>tourism = '<i>attraction'</td><td>32</td></tr><tr><td>camp site</td><td>points/polygons</td><td>tourism = '<i>camp_site'</td><td>14</td></tr><tr><td>guest house</td><td>points/polygons</td><td>tourism = '<i>guest_house'</td><td>118</td></tr><tr><td>hostel</td><td>points/polygons</td><td>tourism = '<i>hostel'</td><td>70</td></tr><tr><td>hotel</td><td>points</td><td>tourism = '<i>hotel'</td><td>170</td></tr><tr><td>information</td><td>points/polygons</td><td>tourism = '<i>information'</td><td>6</td></tr><tr><td>motel</td><td>points/polygons</td><td>tourism = '<i>motel'</td><td>3</td></tr><tr><td>museum</td><td>points/polygons</td><td>tourism = '<i>museum'</td><td>17</td></tr><tr><td>theme park</td><td>points/polygons</td><td>tourism = '<i>theme_park'</td><td>1</td></tr><tr><td>viewpoint</td><td>points</td><td>tourism = '<i>viewpoint'</td><td>4</td></tr><tr><td>zoo</td><td>points/polygons</td><td>tourism = '<i>zoo'</td><td>1</td></tr><tr><td>chalet</td><td>points/polygons</td><td>tourism = '<i>chalet'</td><td>12</td></tr><tr><td>yes</td><td>points</td><td>tourism = '<i>yes'</td><td>1</td></tr><tr><td>alpine hut</td><td>points</td><td>tourism = '<i>alpine_hut'</td><td>3</td></tr><tr><td>monument</td><td>points</td><td>historic = '<i>monument'</td><td>9</td></tr><tr><td>memorial</td><td>points</td><td>historic = '<i>memorial'</td><td>22</td></tr><tr><td>apartment</td><td>points</td><td>tourism = '<i>apartment'</td><td>17</td></tr><tr><td>gallery</td><td>points</td><td>tourism = '<i>gallery'</td><td>1</td></tr></tbody></table><img src="/img/Tourism.webp" alt=".$row2[6]."  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse12"><td colspan="4"><h5>Ground surface</h5>      </a>
+    </div>
+    <div id="collapse12" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>Coastlines</td><td>lines</td><td></td><td>1</td></tr><tr><td>Water surface</td><td>polygons</td><td></td><td>1</td></tr><tr><td>Land boundaries</td><td>polygons</td><td></td><td>1</td></tr></tbody></table><img src="/img/Land.webp" alt=".$row2[6]."  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse13"><td colspan="4"><h5>Hydrography / Lakes, large rivers, swamps</h5>      </a>
+    </div>
+    <div id="collapse13" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>Lakes and large rivers</td><td>polygons</td><td>natural  =  '<i>water</i>' / waterway  =  '<i>riverbank'</td><td>14712</td></tr><tr><td>Wetland</td><td>polygons</td><td>natural = '<i>wetland'</td><td>493</td></tr><tr><td>water' and water not</td><td>polygons</td><td>natural  =  '<i>water</i>' + water  is  not '<i>river</i>' + water  is  not '<i>reservoir'</td><td>13601</td></tr></tbody></table><img src="/img/Hydro.webp" alt=".$row2[6]."  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse14"><td colspan="4"><h5>Hydrography / Rivers, streams, canals</h5>      </a>
+    </div>
+    <div id="collapse14" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>Canal</td><td>lines</td><td>waterway = '<i>canal'</td><td>2133</td></tr><tr><td>Drain</td><td>lines</td><td>waterway = '<i>drain'</td><td>567</td></tr><tr><td>River</td><td>lines</td><td>waterway = '<i>river'</td><td>1694</td></tr><tr><td>Stream</td><td>lines</td><td>waterway = '<i>stream'</td><td>1722</td></tr><tr><td>Others</td><td>lines</td><td>waterway  is  not  '<i>'</td><td>7901</td></tr></tbody></table><img src="/img/Streems.webp" alt=".$row2[6]."  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse15"><td colspan="4"><h5>Infrastructure / Fences</h5>      </a>
+    </div>
+    <div id="collapse15" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>Fence</td><td>lines</td><td>barrier = '<i>fence'</td><td>241</td></tr><tr><td>Wall</td><td>lines</td><td>barrier = '<i>wall'</td><td>795</td></tr></tbody></table><img src="/img/Fence.webp" alt=".$row2[6]."  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse16"><td colspan="4"><h5>Infrastructure / Man-made objects</h5>      </a>
+    </div>
+    <div id="collapse16" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>Tower</td><td>points</td><td>man_made = '<i>tower'</td><td>108</td></tr><tr><td>Cell tower</td><td>points</td><td>man_made  =  '<i>tower</i>' + tower:type = '<i>communication'</td><td>55</td></tr><tr><td>Water tower</td><td>points</td><td>man_made = '<i>water_tower'</td><td>29</td></tr><tr><td>Lookout tower</td><td>points</td><td>man_made  =  '<i>tower</i>' + tower:type = '<i>observation'</td><td>2</td></tr><tr><td>Lighthouse</td><td>points</td><td>man_made = '<i>lighthouse'</td><td>1</td></tr><tr><td>Water well</td><td>points</td><td>man_made = '<i>water_well'</td><td>23</td></tr></tbody></table></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse17"><td colspan="4"><h5>Infrastructure / Power lines</h5>      </a>
+    </div>
+    <div id="collapse17" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>Power lines</td><td>lines</td><td>power  is  not  '<i>'</td><td>1785</td></tr></tbody></table><img src="/img/Power.webp" alt=".$row2[6]."  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse18"><td colspan="4"><h5>Infrastructure / Towers Power lines</h5>      </a>
+    </div>
+    <div id="collapse18" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>Towers Power lines</td><td>points</td><td>power  is  not  '<i>'</td><td>64462</td></tr></tbody></table><img src="/img/Power.webp" alt=".$row2[6]."  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse19"><td colspan="4"><h5>Natural objects</h5>      </a>
+    </div>
+    <div id="collapse19" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>Spring</td><td>points</td><td>natural = '<i>spring'</td><td>2</td></tr><tr><td>Peak</td><td>points</td><td>natural = '<i>peak'</td><td>304</td></tr><tr><td>Tree</td><td>points</td><td>natural = '<i>tree'</td><td>1860</td></tr><tr><td>Cave entrance</td><td>points</td><td>natural = '<i>cave_entrance'</td><td>6</td></tr></tbody></table></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse20"><td colspan="4"><h5>Settlements</h5>      </a>
+    </div>
+    <div id="collapse20" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>City</td><td>points</td><td>place = '<i>city'</td><td>26</td></tr><tr><td>Town</td><td>points</td><td>place = '<i>town'</td><td>175</td></tr><tr><td>Village</td><td>points</td><td>place = '<i>village'</td><td>1706</td></tr><tr><td>Hamlet</td><td>points</td><td>place = '<i>hamlet'</td><td>566</td></tr><tr><td>Hamlet</td><td>points</td><td>place = '<i>locality'</td><td>51</td></tr></tbody></table><img src="/img/Settlements.webp" alt=".$row2[6]."  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse21"><td colspan="4"><h5>Surfaces and land use</h5>      </a>
+    </div>
+    <div id="collapse21" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>Basin</td><td>polygons</td><td>landuse = '<i>basin'</td><td>491</td></tr><tr><td>Brownfield</td><td>polygons</td><td>landuse = '<i>brownfield'</td><td>4</td></tr><tr><td>Cemetery</td><td>polygons</td><td>landuse = '<i>cemetery'</td><td>17</td></tr><tr><td>Commercial</td><td>polygons</td><td>landuse = '<i>commercial'</td><td>95</td></tr><tr><td>Construction</td><td>polygons</td><td>landuse = '<i>construction'</td><td>23</td></tr><tr><td>Farm, farmland</td><td>polygons</td><td>landuse  =  '<i>farm</i>' / landuse  =  '<i>farmland'</td><td>4531</td></tr><tr><td>Farmyard</td><td>polygons</td><td>landuse = '<i>farmyard'</td><td>301</td></tr><tr><td>Forest</td><td>polygons</td><td>landuse  =  '<i>forest</i>' / landuse  =  '<i>natural'</td><td>1359</td></tr><tr><td>Grass</td><td>polygons</td><td>landuse = '<i>grass'</td><td>278</td></tr><tr><td>Greenfield</td><td>polygons</td><td>landuse = '<i>greenfield'</td><td>20</td></tr><tr><td>Industrial</td><td>polygons</td><td>landuse = '<i>industrial'</td><td>760</td></tr><tr><td>Landfill</td><td>polygons</td><td>landuse = '<i>landfill'</td><td>6</td></tr><tr><td>Meadow</td><td>polygons</td><td>landuse = '<i>meadow'</td><td>151</td></tr><tr><td>Quarry</td><td>polygons</td><td>landuse = '<i>quarry'</td><td>439</td></tr><tr><td>Railway</td><td>polygons</td><td>landuse = '<i>railway'</td><td>62</td></tr><tr><td>Recreation ground</td><td>polygons</td><td>landuse = '<i>recreation_ground'</td><td>29</td></tr><tr><td>Reservoir</td><td>polygons</td><td>landuse = '<i>reservoir'</td><td>627</td></tr><tr><td>Residential</td><td>polygons</td><td>landuse = '<i>residential'</td><td>16276</td></tr><tr><td>Retail</td><td>polygons</td><td>landuse = '<i>retail'</td><td>16</td></tr><tr><td>Salt pond</td><td>polygons</td><td>landuse = '<i>salt_pond'</td><td>2</td></tr><tr><td>Village green</td><td>polygons</td><td>landuse = '<i>village_green'</td><td>2</td></tr><tr><td>Vineyard</td><td>polygons</td><td>landuse = '<i>vineyard'</td><td>1</td></tr><tr><td>Education</td><td>polygons</td><td>landuse = '<i>education'</td><td>5</td></tr><tr><td>Park</td><td>polygons</td><td>leisure = '<i>park'</td><td>270</td></tr><tr><td>Beach</td><td>polygons</td><td>natural = '<i>beach'</td><td>12</td></tr><tr><td>Grassland</td><td>polygons</td><td>natural = '<i>grassland'</td><td>251</td></tr><tr><td>Heath</td><td>polygons</td><td>natural = '<i>heath'</td><td>32</td></tr><tr><td>Sand</td><td>polygons</td><td>natural = '<i>sand'</td><td>298</td></tr><tr><td>Scrub</td><td>polygons</td><td>natural = '<i>scrub'</td><td>408</td></tr></tbody></table><img src="/img/Landuse.webp" alt=".$row2[6]."  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse22"><td colspan="4"><h5>Territories of services and services / Facilities</h5>      </a>
+    </div>
+    <div id="collapse22" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>Amenity</td><td>polygons</td><td>amenity  is  not  '<i>'</td><td>1364</td></tr></tbody></table><img src="/img/Terr.webp" alt=".$row2[6]."  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse23"><td colspan="4"><h5>Territories of services and services / Recreation</h5>      </a>
+    </div>
+    <div id="collapse23" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>Leisure</td><td>polygons</td><td>leisure  is  not  '<i>'</td><td>602</td></tr></tbody></table><img src="/img/Terr.webp" alt=".$row2[6]."  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse24"><td colspan="4"><h5>Territories of services and services / Religious objects</h5>      </a>
+    </div>
+    <div id="collapse24" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>Place of worship</td><td>polygons</td><td>amenity = '<i>place_of_worship'</td><td>395</td></tr><tr><td>Place of worship</td><td>polygons</td><td>amenity = '<i>place_of_worship'</td><td>395</td></tr></tbody></table><img src="/img/Terr.webp" alt=".$row2[6]."  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse25"><td colspan="4"><h5>Territories of services and services / Shops and services</h5>      </a>
+    </div>
+    <div id="collapse25" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>Shop</td><td>polygons</td><td>shop  is  not  '<i>'</td><td>153</td></tr></tbody></table><img src="/img/Terr.webp" alt=".$row2[6]."  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse26"><td colspan="4"><h5>Territories of services and services / Sports facilities</h5>      </a>
+    </div>
+    <div id="collapse26" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>Sport</td><td>polygons</td><td>sport  is  not  '<i>'</td><td>124</td></tr></tbody></table><img src="/img/Terr.webp" alt=".$row2[6]."  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse27"><td colspan="4"><h5>Territories of services and services / Tourist objects</h5>      </a>
+    </div>
+    <div id="collapse27" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>Tourism</td><td>polygons</td><td>tourism  is  not  '<i>'</td><td>104</td></tr></tbody></table><img src="/img/Terr.webp" alt=".$row2[6]."  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse28"><td colspan="4"><h5>Transport / Parking</h5>      </a>
+    </div>
+    <div id="collapse28" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>parking</td><td>polygons</td><td>amenity = '<i>parking'</td><td>55</td></tr></tbody></table><img src="/img/Terr.webp" alt=".$row2[6]."  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse29"><td colspan="4"><h5>Transport / Public transport routes</h5>      </a>
+    </div>
+    <div id="collapse29" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>ferry</td><td>lines</td><td>route = '<i>ferry'</td><td>26</td></tr></tbody></table><img src="/img/Routes.webp" alt=".$row2[6]."  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse30"><td colspan="4"><h5>Transport / Railway platforms</h5>      </a>
+    </div>
+    <div id="collapse30" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>Platform</td><td>polygons</td><td>railway = '<i>platform'</td><td>312</td></tr></tbody></table><img src="/img/Platforms.webp" alt=".$row2[6]."  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse31"><td colspan="4"><h5>Transport / Railways</h5>      </a>
+    </div>
+    <div id="collapse31" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>Abandoned</td><td>lines</td><td>railway = '<i>abandoned'</td><td>195</td></tr><tr><td>Construction</td><td>lines</td><td>railway = '<i>construction'</td><td>249</td></tr><tr><td>Narrow gauge</td><td>lines</td><td>railway = '<i>narrow_gauge'</td><td>1</td></tr><tr><td>Platform</td><td>lines</td><td>railway = '<i>platform'</td><td>213</td></tr><tr><td>Railway</td><td>lines</td><td>railway  =  '<i>rail</i>' + service is null</td><td>3318</td></tr><tr><td>Service railway</td><td>lines</td><td>railway  =  '<i>rail</i>' + service is not null</td><td>1508</td></tr><tr><td>Subway</td><td>lines</td><td>railway = '<i>subway'</td><td>21</td></tr><tr><td>monorail</td><td>lines</td><td>railway = '<i>monorail'</td><td>1</td></tr></tbody></table><img src="/img/Railways.webp" alt=".$row2[6]."  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse32"><td colspan="4"><h5>Transport / Road</h5>      </a>
+    </div>
+    <div id="collapse32" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>Trunk</td><td>lines</td><td>highway  =  '<i>trunk</i>' / highway  =  '<i>trunk_link'</td><td>6500</td></tr><tr><td>Primary</td><td>lines</td><td>highway  =  '<i>primary</i>' / highway  =  '<i>primary_link'</td><td>2568</td></tr><tr><td>Secondary</td><td>lines</td><td>highway  =  '<i>secondary</i>' / highway  =  '<i>secondary_link'</td><td>3719</td></tr><tr><td>Tertiary</td><td>lines</td><td>highway  =  '<i>tertiary</i>' / highway  = '<i>tertiary_link'</td><td>12417</td></tr><tr><td>Unclassified</td><td>lines</td><td>highway = '<i>unclassified'</td><td>77869</td></tr><tr><td>Residential</td><td>lines</td><td>highway = '<i>residential'</td><td>403772</td></tr><tr><td>Service</td><td>lines</td><td>highway = '<i>service'</td><td>35020</td></tr><tr><td>Footway</td><td>lines</td><td>highway  =  '<i>footway</i>' / highway = '<i>path</i>' + foot = '<i>designated'</td><td>1461</td></tr><tr><td>Path</td><td>lines</td><td>highway  =  '<i>path</i>' + cycle is  not '<i>designated</i>' + foot is  not '<i>designated</i>' + horse is  not '<i>designated'</td><td>6026</td></tr><tr><td>Construction</td><td>lines</td><td>highway = '<i>construction'</td><td>191</td></tr><tr><td>Road</td><td>lines</td><td>highway = '<i>road'</td><td>894</td></tr><tr><td>Cycleway</td><td>lines</td><td>highway  =  '<i>cycleway</i>' / highway = '<i>path</i>' + cycle = '<i>designated'</td><td>17</td></tr><tr><td>Living street</td><td>lines</td><td>highway = '<i>living_street'</td><td>2344</td></tr><tr><td>Pedestrian</td><td>lines</td><td>highway = '<i>pedestrian'</td><td>30</td></tr><tr><td>Steps</td><td>lines</td><td>highway = '<i>steps'</td><td>365</td></tr><tr><td>Track</td><td>lines</td><td>highway = '<i>track'</td><td>33448</td></tr><tr><td>Bridleway</td><td>lines</td><td>highway  =  '<i>bridleway</i>' / highway = '<i>path</i>' + horse = '<i>designated'</td><td>1</td></tr></tbody></table><img src="/img/Roads.webp" alt=".$row2[6]."  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse33"><td colspan="4"><h5>Transport / Road infrastructure</h5>      </a>
+    </div>
+    <div id="collapse33" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>Crossing</td><td>points</td><td>highway  =  '<i>crossing</i>' / railway = '<i>level_crossing'</td><td>5579</td></tr><tr><td>Traffic signals</td><td>points</td><td>highway = '<i>traffic_signals'</td><td>25</td></tr><tr><td>Mini roundabout</td><td>points</td><td>highway = '<i>mini_roundabout'</td><td>14</td></tr><tr><td>Stop</td><td>points</td><td>highway = '<i>stop'</td><td>12</td></tr><tr><td>Speed camera</td><td>points</td><td>highway = '<i>speed_camera'</td><td>1</td></tr><tr><td>Street lamp</td><td>points</td><td>highway = '<i>street_lamp'</td><td>453</td></tr><tr><td>Bus stop</td><td>points</td><td>highway = '<i>bus_stop'</td><td>57</td></tr></tbody></table><img src="/img/Roadinf.webp" alt=".$row2[6]."  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse34"><td colspan="4"><h5>Transport / Roadside service</h5>      </a>
+    </div>
+    <div id="collapse34" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>services</td><td>polygons</td><td>highway = '<i>services'</td><td>1</td></tr></tbody></table></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse35"><td colspan="4"><h5>Transport / Squares</h5>      </a>
+    </div>
+    <div id="collapse35" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>square</td><td>polygons</td><td>place = '<i>square'</td><td>6</td></tr></tbody></table><img src="/img/Squere.webp" alt=".$row2[6]."  class="img-fluid"></div>
+    </div>
+  </div><div class="card">
+    <div class="card-header">
+      <a class="collapsed btn" data-bs-toggle="collapse" href="#collapse36"><td colspan="4"><h5>Transport / Stations and platforms</h5>      </a>
+    </div>
+    <div id="collapse36" class="collapse" data-bs-parent="#accordion">
+      <div class="card-body"><table  class="table table-striped"><thead class="table-dark"><tr><td>Name</td><td>Type</td><td>OSM Tag</td><td>Count</td></tr></thead><tbody><tr><td>Station</td><td>points</td><td>railway = '<i>station'</td><td>627</td></tr><tr><td>Halt</td><td>points</td><td>railway = '<i>halt'</td><td>99</td></tr><tr><td>Subway entrance</td><td>points</td><td>railway = '<i>subway_entrance'</td><td>1</td></tr></tbody></table><img src="/img/Station.webp" alt=".$row2[6]."  class="img-fluid"></div>
+    </div>
+  </div></div><p>&nbsp;</p>
+<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#myModal">
+    Order for € 14  </button>
+</div>
+
+
+
+<figure>
+  <blockquote class="blockquote">
+    <p><i><small style='font-size:10px;line-height: 12px;'>This site is not affiliated with OpenStreetMap Foundaton and is an independent project providing data based on OSM. The data corresponds to the original OSM data, the cutting into geographical areas may differ from the boundaries contained in OSM. OpenStreetMap data is distributed under the <a href="https://en.wikipedia.org/wiki/Open_Database_License" target="_blank">ODbL license</a>.</a></small></i></p>
+  </blockquote>
+</figure>
+</div>
+
+  </div>
+
+</div>
+
+
+<div class="mt-5 p-4 bg-dark text-white text-center">
+<p><a href="/offer.pdf">Offer</a></p>
+<p>Contact: 
+<script type="text/javascript">var x1,x2,x3,x4,x5,x6,x7; x1='<a href="'; x1+='mai'; x1+='lto:'; x2 ='&#109;&#97;&#105;&#108;'; x3 ='&#64;'; x4 ='&#111;&#115;&#109;&#116;&#111;&#100;&#97;&#121;&#46;&#99;&#111;&#109;'; x5 ='">'; x6 = x2+'&#64;'+x4 ; x7 ='</a>';document.write(x1+x2+x3+x4+x5+x6+x7);</script>
+</p>
+<!--p><script>
+
+document.write(unescape('%49%4E%4E%3A%20%37%38%30%36%32%34%34%36%35%33%31%30%2C%20%49%50%20%46%69%6C%69%6D%6F%6E%6F%76%20%46%2E%56%2E%2C%20%53%74%2E%50%65%74%65%72%73%62%75%72%67%2C%20%52%55'));
+</script></p-->
+  <p>&copy; Copyright 2023-2025 Data prepared <a href="/">GEO2day</a>, Original Maps  and data <a href="https://openstreetmap.org/copyright" target="_blank">OpenStreetMap Contributors</a> |  <a href="https://cartodb.com/basemaps/" target="_blank">Map tiles by CartoDB</a>, under CC BY 3.0. Data by OpenStreetMap, under ODbL.</p>
+</div>
+
+<!-- The Modal -->
+<div class="modal" id="myModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <h4 class="modal-title">Ordering geodata extraction of Bihar</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <!-- Modal body -->
+      <div class="modal-body">
+            <form role="form" id="contactForm"><input type="hidden" class="form-control" id="order" value="Bihar"><input type="hidden" class="form-control" id="price" value="1131.253788"><input type="hidden" class="form-control" id="cur" value="EUR"><input type="hidden" class="form-control" id="price2" value="14">
+<div class="row">
+            <div class="form-group col-sm-6">
+                <label for="name" class="h4">Name</label>
+                <input type="text" class="form-control" id="name" placeholder="Enter name" required>
+            </div>
+            <div class="form-group col-sm-6">
+                <label for="email" class="h4">Email</label>
+                <input type="email" class="form-control" id="email" placeholder="Enter email" required>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="format" class="h4 ">Format</label>
+            <select  id="format" class="form-control">
+  <option value="Shape" selected>Shape</option>
+  <option value="GeoPackage">GeoPackage</option>
+</select>
+        </div>
+        <div class="form-group">
+            <label for="message" class="h4 ">Message</label>
+            <textarea id="message" class="form-control" rows="3" placeholder="Commet"></textarea>
+        </div>
+        <button type="submit" id="form-submit" class="btn btn-success btn-lg pull-right ">Submit</button>
+<div id="msgSubmit" class="h5 text-center d-none">Order Submitted!</div>
+    </form>
+    <p>Receiving materials:</p>
+<ul>
+<li>Place an order</li>
+<li>Pay via the link</li>
+<li>Within 24 hours we will prepare the data and send the project to the specified email.</li>
+</ul>
+<p>Refunds are possible back to the payer's account before the order is sent to you.</p>
+      </div>
+
+      <!-- Modal footer -->
+      <!--div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+      </div-->
+
+    </div>
+  </div>
+</div>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9P5MDG18RT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9P5MDG18RT');
+</script>
+
+
+<script src="/js/mail.js"></script>
+<script>
+  window.onUsersnapLoad = function(api) {
+    api.init();
+  };
+  var script = document.createElement('script');
+  script.defer = 1;
+  script.src = 'https://widget.usersnap.com/global/load/543afa00-fc27-4558-8ffa-ca1b28df87dd?onload=onUsersnapLoad';
+  document.getElementsByTagName('head')[0].appendChild(script);
+</script>
+</body>
+</html>

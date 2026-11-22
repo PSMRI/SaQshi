@@ -1,0 +1,41 @@
+<section class="sq-highway-page">
+    <div class="sq-highway-toolbar sq-card">
+        <div>
+            <label for="highwayFacility">Facility</label>
+            <select id="highwayFacility" class="sq-form-control" aria-label="Select facility">
+                <option value="">Loading facilities…</option>
+            </select>
+        </div>
+        <button id="highwayRefresh" class="sq-btn sq-btn-primary" type="button"><i class="bi bi-arrow-clockwise"></i> Analyse</button>
+        <button id="highwayRoute" class="sq-btn sq-btn-muted" type="button" disabled><i class="bi bi-sign-turn-right"></i> Show road route</button>
+        <button id="highwayCurrentRoute" class="sq-btn sq-btn-muted" type="button"><i class="bi bi-crosshair"></i> Route from my location</button>
+        <button id="highwayExport" class="sq-btn sq-btn-muted" type="button"><i class="bi bi-download"></i> Download facilities</button>
+        <button id="highwayFullscreen" class="sq-btn sq-btn-muted" type="button"><i class="bi bi-arrows-fullscreen"></i> Full map</button>
+    </div>
+
+    <div class="sq-highway-summary" id="highwaySummary" aria-live="polite" hidden>
+        Select a facility to show its travel route to the nearest National or State Highway.
+    </div>
+
+    <div class="sq-highway-legend" aria-label="Facility proximity colours">
+        <span><i class="sq-highway-key sq-highway-key--one"></i>NH/SH within 1 km</span>
+        <span><i class="sq-highway-key sq-highway-key--two"></i>1–2 km</span>
+        <span><i class="sq-highway-key sq-highway-key--three"></i>2–3 km</span>
+        <span><i class="sq-highway-key sq-highway-key--far"></i>&gt;3 km / unchecked</span>
+    </div>
+
+    <div class="sq-highway-grid">
+        <div class="sq-card sq-highway-map-card">
+            <div class="sq-card-body">
+                <div id="highwayMap" class="sq-highway-map" role="img" aria-label="Facility highway proximity map"></div>
+            </div>
+        </div>
+        <aside class="sq-card sq-highway-info-card">
+            <div class="sq-card-body">
+                <h3>Route details</h3>
+                <p class="sq-help-text">Select a facility. The travel distance and estimated time will appear directly on the route.</p>
+                <div id="highwayDetails" class="sq-highway-details">No facility selected.</div>
+            </div>
+        </aside>
+    </div>
+</section>
