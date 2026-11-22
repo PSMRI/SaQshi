@@ -313,7 +313,11 @@ class StateDashboardService
                 continue;
             }
 
-            $label = trim((string)($row['fac'] ?? $row['facilities_type'] ?? ''));
+            // `fac` is an abbreviated assessment label (for example HWC),
+            // while facility master data and the dashboard use
+            // `facilities_type` (AAM-SC).  Completion counts are keyed by
+            // this map, so use the same canonical label as the denominator.
+            $label = trim((string)($row['facilities_type'] ?? $row['fac'] ?? ''));
             if ($label !== '') {
                 $map[$id] = $label;
             }
