@@ -26,8 +26,12 @@
         csrfKey: "sq_csrf_token",
         loginPage: "/ui/login.html",
         dashboardPage: "/ui/dashboard.html",
-        loginRequestTimeout: 60000
+        loginRequestTimeout: 60000,
+        activityWindow: 15 * 60 * 1000,
+        heartbeatInterval: 5 * 60 * 1000
     };
+    let lastActivityAt = Date.now();
+    let heartbeatTimer = null;
 
     function saveUser(user) {
         localStorage.setItem(AUTH.userKey, JSON.stringify(user || {}));
@@ -42,10 +46,15 @@
         }
     }
 
-    function clearUser() {
+    function clearUser(options = {}) {
         localStorage.removeItem(AUTH.userKey);
         localStorage.removeItem(AUTH.csrfKey);
-        localStorage.removeItem("sq_active_assessment");
+        if (!options.preserveAssessment) {
+            localStorage.removeItem("sq_active_assessment");
+        }
+        if (!options.preserveReturnPath) {
+            sessionStorage.removeItem("sq_post_login_path");
+        }
     }
 
     function isLoggedIn() {
@@ -168,7 +177,7 @@
             const user = await me();
 
             if (!user || !user.u_id) {
-                clearUser();
+                clearUser({ preserveAssessment: true, preserveReturnPath: true });
                 window.location.href = AUTH.loginPage;
                 return null;
             }
@@ -176,7 +185,7 @@
             return user;
 
         } catch (e) {
-            clearUser();
+            clearUser({ preserveAssessment: true, preserveReturnPath: true });
             window.location.href = AUTH.loginPage;
             return null;
         }
@@ -268,6 +277,32 @@
         });
     }
 
+    function recordActivity() {
+        lastActivityAt = Date.now();
+    }
+
+    function startActiveSessionHeartbeat() {
+        if (heartbeatTimer !== null) return;
+
+        ["click", "keydown", "input", "change", "touchstart", "pointerdown"].forEach(function (eventName) {
+            document.addEventListener(eventName, recordActivity, { passive: true });
+        });
+
+        heartbeatTimer = window.setInterval(async function () {
+            if (!isLoggedIn() || document.visibilityState !== "visible") return;
+            if (Date.now() - lastActivityAt > AUTH.activityWindow) return;
+
+            try {
+                // A real user interaction keeps the server-side inactivity
+                // clock current during long checklist entry without keeping
+                // an abandoned browser tab signed in indefinitely.
+                await me();
+            } catch (error) {
+                // The shared API handler owns expired-session cleanup/redirect.
+            }
+        }, AUTH.heartbeatInterval);
+    }
+
     SQ.auth = {
         config: function (settings = {}) {
             Object.assign(AUTH, settings);
@@ -292,6 +327,7 @@
     document.addEventListener("DOMContentLoaded", function () {
         bindLogoutButtons();
         renderUser();
+        startActiveSessionHeartbeat();
     });
 
 })(window);

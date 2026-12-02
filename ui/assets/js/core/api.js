@@ -82,9 +82,16 @@
     }
 
     function clearSession() {
+        // Keep the assessment pointer long enough for the user to return to
+        // the same work after signing in again. The server remains the source
+        // of truth and will re-authorize the assessment on reload.
         localStorage.removeItem(API.csrfKey);
         localStorage.removeItem("sq_user");
-        localStorage.removeItem("sq_active_assessment");
+
+        const path = window.location.pathname + window.location.search + window.location.hash;
+        if (path && !path.endsWith("/login.html")) {
+            sessionStorage.setItem("sq_post_login_path", path);
+        }
     }
 
     function requestHeaders(extraHeaders = {}, isFormData = false) {
