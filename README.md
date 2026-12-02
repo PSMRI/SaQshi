@@ -156,6 +156,51 @@ Current migration and schema-support files are stored under:
 api/sql/
 ```
 
+### Production department activation troubleshooting
+
+Scorecards read activated departments from `assessment_department_status`.
+For deployments upgraded from the legacy assessment schema, apply
+`api/sql/schema/2026_07_18_department_status_compatibility.sql`. It keeps the
+current `assessment_id` and legacy `ass_period_id` fields synchronized.
+
+If a department is shown as activated locally but inactive in production,
+first identify the production assessment and inspect its status records:
+
+```sql
+SELECT assessment_id, assessment_name, fac_id_fk, status
+FROM assessment_master
+WHERE fac_id_fk = :facility_id
+ORDER BY assessment_id DESC;
+
+SELECT status_id, fac_id_fk, dept_id, is_active, status,
+       ass_period_id, assessment_id, activated_on
+FROM assessment_department_status
+WHERE fac_id_fk = :facility_id
+  AND (assessment_id = :assessment_id OR ass_period_id = :assessment_id)
+ORDER BY dept_id;
+```
+
+Do not insert a duplicate status record when MySQL reports a duplicate key on
+`uq_assessment_dept_status` (`ass_period_id`, `dept_id`). Update the existing
+record only after confirming that its facility, department, and assessment are
+correct. For example, to synchronize a legacy record for one verified
+department:
+
+```sql
+UPDATE assessment_department_status
+SET assessment_id = :assessment_id,
+    is_active = 1,
+    status = 'ACTIVE',
+    updated_on = CURRENT_TIMESTAMP
+WHERE ass_period_id = :assessment_id
+  AND dept_id = :dept_id
+  AND fac_id_fk = :facility_id;
+```
+
+After deploying report or activation changes, recycle the PHP FastCGI/IIS
+application pool when OPcache timestamp validation is disabled, then verify
+that the Department page and scorecard show the same active departments.
+
 ## UI Deployment
 
 The browser UI is served from `ui/` and should be deployed on the same `{main_url}` as `api/` so session cookies, CSRF validation and API calls work consistently.
