@@ -105,6 +105,29 @@
         return Boolean(document.getElementById("rememberMe")?.checked);
     }
 
+    function postLoginDestination(user) {
+        // A session expiry should return an assessor to the screen where work
+        // was interrupted. Accept only an in-app path to prevent open redirects.
+        const savedPath = sessionStorage.getItem("sq_post_login_path") || "";
+        sessionStorage.removeItem("sq_post_login_path");
+
+        if (user && user.password_must_change) {
+            return "/ui/dashboard.html?route=facilityusers/users&force_password=1";
+        }
+
+        if (savedPath.startsWith("/") && !savedPath.startsWith("//") && !savedPath.includes("/login.html")) {
+            return savedPath;
+        }
+
+        if (Number(user && user.role_id) === 11) return "/ui/dashboard.html?route=state/users";
+        if (Number(user && user.role_id) === 9) return "/ui/dashboard.html?route=state/dashboard";
+        if (Number(user && user.role_id) === 10 || /assessor|mentor/i.test(String(user && user.role_name || ""))) {
+            return "/ui/dashboard.html?route=assessor/facilities";
+        }
+
+        return "/ui/dashboard.html";
+    }
+
     function pemToArrayBuffer(pem) {
         const base64 = String(pem || "")
             .replace(/-----BEGIN PUBLIC KEY-----/g, "")
@@ -323,15 +346,7 @@
                 SQ.notification.success(response.message || "Login successful");
             }
 
-            window.location.href = user && user.password_must_change
-                ? "/ui/dashboard.html?route=facilityusers/users&force_password=1"
-                : Number(user && user.role_id) === 11
-                ? "/ui/dashboard.html?route=state/users"
-                : Number(user && user.role_id) === 9
-                ? "/ui/dashboard.html?route=state/dashboard"
-                : (Number(user && user.role_id) === 10 || /assessor|mentor/i.test(String(user && user.role_name || "")))
-                ? "/ui/dashboard.html?route=assessor/facilities"
-                : "/ui/dashboard.html";
+            window.location.href = postLoginDestination(user);
 
         } catch (error) {
             console.error(error);

@@ -22,9 +22,10 @@ class SessionManager
 
     /**
      * Session lifetime in seconds.
-     * 1800 = 30 minutes.
+     * Eight hours gives assessors enough uninterrupted working time while
+     * still expiring genuinely abandoned sessions.
      */
-    private const SESSION_TIMEOUT = 1800;
+    private const SESSION_TIMEOUT = 28800;
 
     /** Persistent sessions are available only when explicitly requested at login. */
     private const REMEMBER_ME_TIMEOUT = 2592000;
@@ -408,6 +409,12 @@ class SessionManager
             // 401/logout for a request already in flight.
             session_regenerate_id(false);
             $_SESSION['last_regenerated'] = time();
+
+            // PHP reissues the cookie during ID rotation using its default
+            // session-cookie lifetime. Restore the persistent expiry for a
+            // remembered login so closing and reopening the browser does not
+            // unexpectedly turn it into a non-persistent session.
+            self::refreshSessionCookie((int)($_SESSION['remember_until'] ?? 0));
         }
     }
 

@@ -13,7 +13,8 @@
     const SQ = window.SQ;
 
     const API = {
-        list: "/assessment/v1/list.php"
+        list: "/assessment/v1/list.php",
+        complete: "/assessment/v1/complete_assessment.php"
     };
 
     const state = {
@@ -129,10 +130,17 @@
         }
 
         if (assessment.status === "ACTIVE") {
+            const activeDepartments = Number(assessment.active_departments || 0);
+            const completedDepartments = Number(assessment.completed_departments || 0);
+            const canComplete = activeDepartments > 0 && completedDepartments === activeDepartments;
+
             return `
                 <button type="button" class="sq-btn sq-btn-primary sq-btn-sm" data-sq-route="assessment/checklist">
-                    Continue
+                    ${canComplete ? "Review" : "Continue"}
                 </button>
+                ${canComplete ? `<button type="button" class="sq-btn sq-btn-success sq-btn-sm" data-complete-assessment="${Number(assessment.assessment_id || 0)}">
+                    Complete Assessment
+                </button>` : ""}
             `;
         }
 
@@ -255,11 +263,54 @@
         }
     }
 
+    async function completeAssessment(assessmentId, button) {
+        const assessment = state.assessments.find(function (item) {
+            return Number(item.assessment_id) === assessmentId;
+        });
+
+        if (!assessment || Number(assessment.active_departments) <= 0 || Number(assessment.completed_departments) !== Number(assessment.active_departments)) {
+            notify("error", "All active departments must be completed before completing this assessment.");
+            return;
+        }
+
+        if (!window.confirm("Complete this assessment? Completed assessments become read-only.")) {
+            return;
+        }
+
+        button.disabled = true;
+
+        try {
+            if (!SQ.api || typeof SQ.api.post !== "function") {
+                throw new Error("Assessment completion is unavailable. Please refresh and try again.");
+            }
+
+            const response = await SQ.api.post(API.complete, {
+                assessment_id: assessmentId
+            }, {
+                loaderText: "Completing assessment..."
+            });
+
+            notify("success", response.message || "Assessment completed successfully.");
+            await loadAssessments();
+        } catch (error) {
+            button.disabled = false;
+            notify("error", error.message || "Unable to complete the assessment.");
+        }
+    }
+
     function bindEvents() {
         $("statusFilter")?.addEventListener("change", renderRows);
         $("btnRefreshAssessments")?.addEventListener("click", loadAssessments);
 
         $("assessmentListBody")?.addEventListener("click", function (event) {
+            const completeButton = event.target.closest("[data-complete-assessment]");
+            if (completeButton) {
+                event.preventDefault();
+                const assessmentId = Number(completeButton.dataset.completeAssessment || 0);
+                if (assessmentId) completeAssessment(assessmentId, completeButton);
+                return;
+            }
+
             const button = event.target.closest("[data-sq-view-assessment]");
             const assessmentId = Number(button?.dataset.sqViewAssessment || 0);
 

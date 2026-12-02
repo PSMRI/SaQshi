@@ -1,10 +1,10 @@
 /* SaQshi UI shell cache. Assessment and authentication API responses are never cached here. */
-const CACHE_NAME = "saqshi-ui-shell-20261103-asset-refresh-1";
+const CACHE_NAME = "saqshi-ui-shell-20261202-session-continuity-1";
 const APP_SHELL = [
     "/ui/dashboard.html",
     "/ui/login.html",
     "/ui/assets/css/sq-ui.css?v=20261103-asset-refresh-1",
-    "/ui/assets/dist/saqshi-app.min.js?v=20261103-asset-refresh-1",
+    "/ui/assets/dist/saqshi-app.min.js?v=20261202-session-continuity-1",
     "/ui/assets/images/logo.png"
 ];
 
