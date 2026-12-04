@@ -14,7 +14,8 @@
 
     const API = {
         list: "/assessment/v1/list.php",
-        complete: "/assessment/v1/complete_assessment.php"
+        complete: "/assessment/v1/complete_assessment.php",
+        completionReadiness: "/assessment/v1/completion_readiness.php"
     };
 
     const state = {
@@ -114,6 +115,36 @@
         }
     }
 
+    function confirmPendingCqiWork(warnings) {
+        const card = $("completionWarning");
+        const text = $("completionWarningText");
+        const cancel = $("btnCancelCompletion");
+        const confirm = $("btnConfirmCompletion");
+
+        if (!card || !text || !cancel || !confirm) {
+            return Promise.resolve(window.confirm(`CQI work is still pending:\n\n${warnings.join("\n")}\n\nMark this assessment completed anyway?`));
+        }
+
+        text.innerHTML = `<p>The assessment can be closed, but the following work is unfinished:</p><ul>${warnings.map(function (warning) {
+            return `<li>${escapeHtml(warning)}</li>`;
+        }).join("")}</ul>`;
+        card.hidden = false;
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+
+        return new Promise(function (resolve) {
+            function finish(value) {
+                card.hidden = true;
+                cancel.removeEventListener("click", onCancel);
+                confirm.removeEventListener("click", onConfirm);
+                resolve(value);
+            }
+            function onCancel() { finish(false); }
+            function onConfirm() { finish(true); }
+            cancel.addEventListener("click", onCancel);
+            confirm.addEventListener("click", onConfirm);
+        });
+    }
+
     function renderSummary() {
         const summary = state.summary || {};
 
@@ -139,7 +170,7 @@
                     ${canComplete ? "Review" : "Continue"}
                 </button>
                 ${canComplete ? `<button type="button" class="sq-btn sq-btn-success sq-btn-sm" data-complete-assessment="${Number(assessment.assessment_id || 0)}">
-                    Complete Assessment
+                    Mark Completed
                 </button>` : ""}
             `;
         }
@@ -273,7 +304,30 @@
             return;
         }
 
-        if (!window.confirm("Complete this assessment? Completed assessments become read-only.")) {
+        let readiness = {};
+        try {
+            const response = await apiGet(API.completionReadiness, { assessment_id: assessmentId });
+            readiness = response?.data || {};
+        } catch (error) {
+            notify("warning", "CQI progress could not be checked. You may still mark the assessment completed.");
+        }
+
+        const warnings = [];
+        if (Number(readiness.gap_count || 0) > 0) {
+            warnings.push(`${Number(readiness.gap_count)} gap(s) still require review.`);
+        }
+        if (Number(readiness.gaps_without_action_plan_count || 0) > 0) {
+            warnings.push(`${Number(readiness.gaps_without_action_plan_count)} gap(s) do not have an action plan.`);
+        }
+        if (Number(readiness.open_action_plan_count || 0) > 0) {
+            warnings.push(`${Number(readiness.open_action_plan_count)} action plan(s) are not closed.`);
+        }
+
+        const confirmed = warnings.length
+            ? await confirmPendingCqiWork(warnings)
+            : window.confirm("Mark this assessment completed? Completed assessments become read-only.");
+
+        if (!confirmed) {
             return;
         }
 
@@ -287,7 +341,7 @@
             const response = await SQ.api.post(API.complete, {
                 assessment_id: assessmentId
             }, {
-                loaderText: "Completing assessment..."
+                loaderText: "Marking assessment completed..."
             });
 
             notify("success", response.message || "Assessment completed successfully.");

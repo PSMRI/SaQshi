@@ -244,6 +244,10 @@
 
         pageDepartments.forEach(function (dept, index) {
             const active = isDepartmentActive(dept);
+            const singleDepartmentAssessment = Number(state.assessment?.fac_type_id || state.assessment?.Health_facilty_type || 0) === 8;
+            const anotherDepartmentIsActive = singleDepartmentAssessment && state.departments.some(function (item) {
+                return Number(item.dept_id) !== Number(dept.dept_id) && isDepartmentActive(item);
+            });
             const assignment = dept.assignment || null;
             // Historical completed assessments are view-only.  They must not
             // offer actions from the facility's currently active assessment.
@@ -257,7 +261,7 @@
             });
             const assignedToCurrentAssessor = assignment && Number(assignment.assessor_id) === Number(state.currentAssessorId);
             const blockedByCurrentClass = assessorHasActiveClass && !assignedToCurrentAssessor;
-            const canActivate = !active && !assignedToAnother && !blockedByCurrentClass && dept.can_activate !== false;
+            const canActivate = !active && !anotherDepartmentIsActive && !assignedToAnother && !blockedByCurrentClass && dept.can_activate !== false;
             const unit = label("department", "Department");
 
             tbody.insertAdjacentHTML(
@@ -277,7 +281,7 @@
                         </td>
                         <td>
                             <div class="sq-action">
-                                ${assignedToAnother || completed || blockedByCurrentClass ? "" : (!active ? `<button
+                                ${assignedToAnother || completed || blockedByCurrentClass || (!active && anotherDepartmentIsActive) ? "" : (!active ? `<button
                                     type="button"
                                     class="sq-btn ${active ? "sq-btn-light" : "sq-btn-primary"}"
                                     data-sq-activate-department="${Number(dept.dept_id || 0)}"
@@ -343,14 +347,16 @@
             state.statusMap[Number(row.dept_id)] = row;
         });
 
-        try {
-            const assignmentResponse = await apiGet(API.assignments, { assessment_id: assessment.assessment_id });
-            state.currentAssessorId = Number(assignmentResponse?.data?.assessor_id || 0);
-            (assignmentResponse?.data?.assignments || []).forEach(function (row) {
-                state.assignmentMap[Number(row.dept_id)] = row;
-            });
-        } catch (_) {
-            state.currentAssessorId = 0;
+        if (state.isAssessorSession) {
+            try {
+                const assignmentResponse = await apiGet(API.assignments, { assessment_id: assessment.assessment_id });
+                state.currentAssessorId = Number(assignmentResponse?.data?.assessor_id || 0);
+                (assignmentResponse?.data?.assignments || []).forEach(function (row) {
+                    state.assignmentMap[Number(row.dept_id)] = row;
+                });
+            } catch (_) {
+                state.currentAssessorId = 0;
+            }
         }
 
         state.departments = getDepartments(departmentsResponse).map(function (dept) {

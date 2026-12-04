@@ -197,6 +197,28 @@ try {
         Response::serverError('Assessment completion failed: ' . $stmt->error);
     }
 
+    // State monitoring reads the facility assessment cache for performance.
+    // Update this one derived row immediately so a newly completed assessment
+    // does not remain shown as active until the scheduled cache refresh.
+    $cacheTable = $con->query("SHOW TABLES LIKE 'dashboard_facility_assessment_cache'");
+    if ($cacheTable && $cacheTable->num_rows > 0) {
+        $cacheUpdate = $con->prepare("UPDATE dashboard_facility_assessment_cache
+            SET assessment_status = 'COMPLETED',
+                assessment_active = 0,
+                assessment_completed = 1,
+                assessment_cancelled = 0,
+                assessment_completed_on = CURRENT_TIMESTAMP,
+                refreshed_at = CURRENT_TIMESTAMP
+            WHERE assessment_id = ? AND fac_id = ?");
+
+        if ($cacheUpdate) {
+            $cacheUpdate->bind_param('ii', $assessmentId, $facId);
+            if (!$cacheUpdate->execute()) {
+                error_log('[SaQshi] Could not refresh completed assessment dashboard cache: ' . $cacheUpdate->error);
+            }
+        }
+    }
+
     Event::dispatch('assessment.completed', [
         'assessment_id' => $assessmentId,
         'assessment_name' => $assessment['assessment_name'],
