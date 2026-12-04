@@ -1546,6 +1546,8 @@
             const button=this;
             setButtonBusy(button, true, "Downloading…");
             try{
+                state.selected.deptId = d;
+                await startDepartment();
                 await SQ.api.download(API.excelTemplate,{assessment_id:state.assessment.assessment_id,dept_id:d},`checklist_scorecard_${state.assessment.assessment_id}_${d}.xlsx`);
             }catch(error){
                 notify("error",error.message||"Unable to download the checklist. Save assessor information for this department first.");
@@ -1567,7 +1569,7 @@
             } catch (error) { notify("error", error.message || "Unable to delete uploaded Excel responses."); }
             finally { button.disabled = false; setButtonBusy(button, false); }
         });
-        $("btnPreviewChecklistImport")?.addEventListener("click", function () {
+        $("btnPreviewChecklistImport")?.addEventListener("click", async function () {
             const file = $("checklistExcelFile").files?.[0];
             const deptId = Number($("deptSelect")?.value || 0);
             const progress = $("checklistImportProgress");
@@ -1576,6 +1578,16 @@
             const button = this;
             button.disabled = true;
             setButtonBusy(button, true, "Reviewing…");
+
+            try {
+                state.selected.deptId = deptId;
+                await startDepartment();
+            } catch (error) {
+                notify("error", error.message || "Unable to start this department for checklist import.");
+                button.disabled = false;
+                setButtonBusy(button, false);
+                return;
+            }
 
             const form = new FormData();
             form.append("file", file);

@@ -302,7 +302,12 @@
             bar.style.width = percent + "%";
         }
 
-        if (percent >= 100) {
+        const activeAssessment = state.activeAssessment;
+        const canShowCqiNextStep = activeAssessment
+            && activeAssessment.assessment_id
+            && String(activeAssessment.status || "").toUpperCase() === "ACTIVE";
+
+        if (percent >= 100 && canShowCqiNextStep) {
             window.setTimeout(function () {
                 const continueButton = document.querySelector('#active-assessment-card .sq-btn-primary');
                 if (continueButton) continueButton.outerHTML = '<span class="sq-btn sq-btn-light sq-btn-sm" aria-disabled="true">Checklist Complete</span><span class="sq-next-step-callout">Proceed with Gap Analysis and Action Plan</span>';

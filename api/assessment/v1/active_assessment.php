@@ -40,43 +40,45 @@ try {
     $assessorId = (int)($_SESSION['assessor_id'] ?? 0);
 
     $scopeSql = $isAssessorSession
-        ? "AND (assigned_assessor_id IS NOT NULL OR UPPER(COALESCE(assessment_source, '')) = 'STATE_ASSESSOR')"
-        : "AND (assigned_assessor_id IS NULL OR assigned_assessor_id = 0)
-           AND (assessment_source IS NULL OR UPPER(assessment_source) <> 'STATE_ASSESSOR')";
-    $assessorSql = $isAssessorSession && $assessorId > 0 ? ' AND assigned_assessor_id = ?' : '';
-    $assessmentIdSql = $requestedAssessmentId > 0 ? ' AND assessment_id = ?' : '';
+        ? "AND (a.assigned_assessor_id IS NOT NULL OR UPPER(COALESCE(a.assessment_source, '')) = 'STATE_ASSESSOR')"
+        : "AND (a.assigned_assessor_id IS NULL OR a.assigned_assessor_id = 0)
+           AND (a.assessment_source IS NULL OR UPPER(a.assessment_source) <> 'STATE_ASSESSOR')";
+    $assessorSql = $isAssessorSession && $assessorId > 0 ? ' AND a.assigned_assessor_id = ?' : '';
+    $assessmentIdSql = $requestedAssessmentId > 0 ? ' AND a.assessment_id = ?' : '';
     // PENDING is an assessor-only draft used while choosing a class.  It is
     // intentionally not shown as active work on the assessor dashboard.
     // A requested assessment is being viewed from history. Permit completed
     // and cancelled assessments in that read-only context; the default remains
     // active work.
     $statusSql = $requestedAssessmentId > 0
-        ? "AND status IN ('ACTIVE', 'COMPLETED', 'CANCELLED')"
-        : ($isAssessorSession ? "AND status IN ('ACTIVE', 'PENDING')" : "AND status = 'ACTIVE'");
+        ? "AND a.status IN ('ACTIVE', 'COMPLETED', 'CANCELLED')"
+        : ($isAssessorSession ? "AND a.status IN ('ACTIVE', 'PENDING')" : "AND a.status = 'ACTIVE'");
 
     $sql = "
         SELECT
-            assessment_id,
-            assessment_name,
-            framework_code,
-            fac_id_fk,
-            start_date,
-            end_date,
-            status,
-            created_by,
-            assigned_assessor_id,
-            assessment_source,
-            created_on,
-            updated_on,
-            completed_on,
-            cancelled_on
-        FROM assessment_master
-        WHERE fac_id_fk = ?
+            a.assessment_id,
+            a.assessment_name,
+            a.framework_code,
+            a.fac_id_fk,
+            a.start_date,
+            a.end_date,
+            a.status,
+            a.created_by,
+            a.assigned_assessor_id,
+            a.assessment_source,
+            f.Health_facilty_type AS fac_type_id,
+            a.created_on,
+            a.updated_on,
+            a.completed_on,
+            a.cancelled_on
+        FROM assessment_master a
+        LEFT JOIN facilities f ON f.fac_id = a.fac_id_fk
+        WHERE a.fac_id_fk = ?
           {$statusSql}
           {$scopeSql}
           {$assessorSql}
           {$assessmentIdSql}
-        ORDER BY assessment_id DESC
+        ORDER BY a.assessment_id DESC
         LIMIT 1
     ";
 
@@ -119,6 +121,7 @@ try {
                 'assessment_name' => $row['assessment_name'],
                 'framework_code'  => $row['framework_code'],
                 'fac_id'          => (int)$row['fac_id_fk'],
+                'fac_type_id'     => (int)($row['fac_type_id'] ?? 0),
                 'start_date'      => $row['start_date'],
                 'end_date'        => $row['end_date'],
                 'status'          => $row['status'],

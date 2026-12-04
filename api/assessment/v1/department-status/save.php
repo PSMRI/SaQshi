@@ -79,6 +79,44 @@ try {
 
     $service = new DepartmentStatusService($con);
 
+    /** Facility type 8 assessments may have exactly one activated department. */
+    $enforceSingleDepartmentForTypeEight = static function (array $changes) use ($con, $facId, $assPeriod): void {
+        $facility = $con->prepare('SELECT Health_facilty_type FROM facilities WHERE fac_id = ? LIMIT 1');
+        if (!$facility) {
+            Response::serverError('Facility type lookup failed');
+        }
+        $facility->bind_param('i', $facId);
+        $facility->execute();
+        $facilityTypeId = (int)($facility->get_result()->fetch_assoc()['Health_facilty_type'] ?? 0);
+        if ($facilityTypeId !== 8) {
+            return;
+        }
+
+        $hasAssessmentId = $con->query("SHOW COLUMNS FROM assessment_department_status LIKE 'assessment_id'");
+        $assessmentColumn = $hasAssessmentId && $hasAssessmentId->num_rows > 0 ? 'assessment_id' : 'ass_period_id';
+        $existing = $con->prepare("SELECT dept_id, is_active FROM assessment_department_status WHERE fac_id_fk = ? AND {$assessmentColumn} = ?");
+        if (!$existing) {
+            Response::serverError('Department status lookup failed');
+        }
+        $existing->bind_param('ii', $facId, $assPeriod);
+        $existing->execute();
+
+        $activeDepartments = [];
+        $existingRows = $existing->get_result();
+        while ($row = $existingRows->fetch_assoc()) {
+            $activeDepartments[(int)$row['dept_id']] = (int)$row['is_active'] === 1;
+        }
+        foreach ($changes as $change) {
+            $activeDepartments[(int)$change['dept_id']] = (int)$change['is_active'] === 1;
+        }
+
+        if (count(array_filter($activeDepartments)) > 1) {
+            Response::validation([
+                'departments' => 'Facility type 8 permits activation of only one department per assessment.'
+            ]);
+        }
+    };
+
     /*
      * BULK SAVE
      */
@@ -115,6 +153,8 @@ try {
             ];
         }
 
+        $enforceSingleDepartmentForTypeEight($cleanDepartments);
+
         $result = $service->saveBulkStatus([
             'fac_id'      => $facId,
             'ass_period'  => $assPeriod,
@@ -138,6 +178,11 @@ try {
                 'is_active' => 'is_active is required'
             ]);
         }
+
+        $enforceSingleDepartmentForTypeEight([[
+            'dept_id' => (int)$request['dept_id'],
+            'is_active' => (int)$request['is_active']
+        ]]);
 
         $result = $service->saveStatus([
             'fac_id'     => $facId,

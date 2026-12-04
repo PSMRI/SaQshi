@@ -18,6 +18,17 @@
     gap:.55rem;
 }
 
+.sq-completion-warning{
+    margin:0;
+}
+
+.sq-completion-warning .sq-alert-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:.45rem;
+    margin-top:.65rem;
+}
+
 .sq-list-stat{
     border:1px solid var(--sq-border);
     border-top:3px solid var(--sq-color-primary-500);
